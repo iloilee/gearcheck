@@ -1,13 +1,56 @@
 @import "tailwindcss";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
-  html {
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    scroll-behavior: smooth;
+  :root {
+    color-scheme: dark;
+    --gc-bg: #090d16;
+    --gc-surface: #111827;
+    --gc-surface-2: #182235;
+    --gc-border: #25334d;
+    --gc-text: #f1f5f9;
+    --gc-muted: #94a3b8;
+    --gc-accent: #3b82f6;
+    --gc-accent-hover: #60a5fa;
+    --gc-accent-fg: #ffffff;
+    --gc-accent-soft: rgba(59, 130, 246, 0.15);
+    --gc-glow: rgba(59, 130, 246, 0.24);
   }
 
-  code, pre, kbd, .font-mono {
+  html.light {
+    color-scheme: light;
+    --gc-bg: #f4f7fb;
+    --gc-surface: #ffffff;
+    --gc-surface-2: #eaf0f8;
+    --gc-border: #d3deee;
+    --gc-text: #0f172a;
+    --gc-muted: #475569;
+    --gc-accent: #2563eb;
+    --gc-accent-hover: #1d4ed8;
+    --gc-accent-fg: #ffffff;
+    --gc-accent-soft: rgba(37, 99, 235, 0.12);
+    --gc-glow: rgba(37, 99, 235, 0.16);
+  }
+
+  body {
+    background-color: var(--gc-bg);
+    color: var(--gc-text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  ::selection {
+    background-color: var(--gc-accent-soft);
+    color: var(--gc-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--gc-accent);
+    outline-offset: 2px;
+  }
+
+  code, pre, .font-mono {
     font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 }
@@ -16,32 +59,76 @@
   font-variant-numeric: tabular-nums;
 }
 
-.tech-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
+.gc-page {
+  background-color: var(--gc-bg);
+  color: var(--gc-text);
 }
 
-.dark .tech-grid-bg {
+.gc-surface {
+  background-color: var(--gc-surface);
+  border-color: var(--gc-border);
+}
+
+.gc-surface-2 {
+  background-color: var(--gc-surface-2);
+  border-color: var(--gc-border);
+}
+
+.gc-muted {
+  color: var(--gc-muted);
+}
+
+.gc-accent-text {
+  color: var(--gc-accent);
+}
+
+.gc-accent-soft {
+  background-color: var(--gc-accent-soft);
+  color: var(--gc-accent);
+  border-color: var(--gc-accent);
+}
+
+.gc-accent-btn {
+  background-color: var(--gc-accent);
+  color: var(--gc-accent-fg);
+}
+
+.gc-accent-btn:hover {
+  background-color: var(--gc-accent-hover);
+}
+
+.gc-grid-backdrop {
   background-image:
-    linear-gradient(to right, rgba(34, 211, 238, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in srgb, var(--gc-border) 38%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--gc-border) 38%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.gc-card-interactive {
+  background-color: var(--gc-surface);
+  border: 1px solid var(--gc-border);
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.gc-card-interactive:hover {
+  border-color: var(--gc-accent);
+  box-shadow: 0 10px 28px -14px var(--gc-glow);
 }
 
 @media print {
-  body {
-    background: #ffffff !important;
-    color: #0f172a !important;
-  }
   .no-print {
     display: none !important;
   }
-  .print-card {
-    border: 1px solid #cbd5e1 !important;
+
+  body {
     background: #ffffff !important;
-    color: #0f172a !important;
-    box-shadow: none !important;
+    color: #09090b !important;
+  }
+
+  .print-card {
+    border: 1px solid #d4d4d8 !important;
+    background: #ffffff !important;
+    color: #09090b !important;
     break-inside: avoid;
   }
 }

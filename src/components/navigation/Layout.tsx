@@ -1,8 +1,9 @@
 import { useState, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { CheckCircle2, ClipboardList, Keyboard, Menu, Monitor, Mouse, X } from 'lucide-react';
+import { ClipboardList, Keyboard, Menu, Monitor, Mouse, X } from 'lucide-react';
 import { useLanguage } from '../../app/providers/AppProviders';
 import { LanguageToggle, ThemeToggle } from '../common/Controls';
+import { GearCheckLogo } from '../common/GearCheckLogo';
 
 export function Layout({ children }: { children: ReactNode }) {
   const { t } = useLanguage();
@@ -16,13 +17,17 @@ export function Layout({ children }: { children: ReactNode }) {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-zinc-950 dark:text-zinc-100">
-      <header className="no-print sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-zinc-800/90 dark:bg-zinc-950/85">
+    <div className="min-h-screen flex flex-col gc-page">
+      <header
+        className="no-print sticky top-0 z-40 border-b backdrop-blur-md"
+        style={{
+          borderColor: 'var(--gc-border)',
+          backgroundColor: 'color-mix(in srgb, var(--gc-bg) 88%, transparent)',
+        }}
+      >
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5 group">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 group-hover:border-cyan-400">
-              <CheckCircle2 className="h-4.5 w-4.5" />
-            </span>
+            <GearCheckLogo className="h-8 w-8 shrink-0 transition-transform duration-150 group-hover:scale-105" />
             <span className="text-sm font-bold tracking-tight">GearCheck</span>
           </Link>
 
@@ -31,13 +36,15 @@ export function Layout({ children }: { children: ReactNode }) {
               <NavLink
                 key={to}
                 to={to}
-                className={({ isActive }) =>
-                  `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
-                    isActive
-                      ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-zinc-300 dark:hover:bg-zinc-900 dark:hover:text-white'
-                  }`
+                style={({ isActive }) =>
+                  isActive
+                    ? {
+                        backgroundColor: 'var(--gc-accent-soft)',
+                        color: 'var(--gc-accent)',
+                      }
+                    : { color: 'var(--gc-muted)' }
                 }
+                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition hover:text-[var(--gc-text)]"
               >
                 <Icon className="h-4 w-4" />
                 {label}
@@ -52,7 +59,12 @@ export function Layout({ children }: { children: ReactNode }) {
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label="Toggle menu"
-              className="inline-flex md:hidden items-center justify-center rounded-lg border border-slate-300 p-1.5 text-slate-700 dark:border-zinc-700 dark:text-zinc-200"
+              className="inline-flex md:hidden items-center justify-center rounded-lg border p-1.5"
+              style={{
+                borderColor: 'var(--gc-border)',
+                backgroundColor: 'var(--gc-surface)',
+                color: 'var(--gc-text)',
+              }}
             >
               {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
@@ -60,26 +72,31 @@ export function Layout({ children }: { children: ReactNode }) {
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden border-t border-slate-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950">
+          <div
+            className="md:hidden border-t px-4 py-3"
+            style={{ borderColor: 'var(--gc-border)', backgroundColor: 'var(--gc-bg)' }}
+          >
             <div className="flex flex-col gap-1">
               {navItems.map(({ to, label, icon: Icon }) => (
                 <NavLink
                   key={to}
                   to={to}
                   onClick={() => setMobileOpen(false)}
-                  className={({ isActive }) =>
-                    `flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
-                      isActive
-                        ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300'
-                        : 'text-slate-700 dark:text-zinc-300'
-                    }`
+                  style={({ isActive }) =>
+                    isActive
+                      ? { backgroundColor: 'var(--gc-accent-soft)', color: 'var(--gc-accent)' }
+                      : { color: 'var(--gc-text)' }
                   }
+                  className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium"
                 >
                   <Icon className="h-4 w-4" />
                   {label}
                 </NavLink>
               ))}
-              <div className="mt-2 flex gap-3 border-t border-slate-200 pt-2 text-xs text-slate-500 dark:border-zinc-800 dark:text-zinc-400">
+              <div
+                className="mt-2 flex gap-4 border-t pt-2.5 text-xs"
+                style={{ borderColor: 'var(--gc-border)', color: 'var(--gc-muted)' }}
+              >
                 <Link to="/guide" onClick={() => setMobileOpen(false)}>{t.nav.guide}</Link>
                 <Link to="/about" onClick={() => setMobileOpen(false)}>{t.nav.about}</Link>
                 <Link to="/privacy" onClick={() => setMobileOpen(false)}>{t.nav.privacy}</Link>
@@ -89,19 +106,25 @@ export function Layout({ children }: { children: ReactNode }) {
         )}
       </header>
 
-      <main className="flex-1 tech-grid-bg">{children}</main>
+      <main className="flex-1 gc-grid-backdrop">{children}</main>
 
-      <footer className="no-print border-t border-slate-200/80 bg-white/80 py-6 dark:border-zinc-800/80 dark:bg-zinc-950/90">
+      <footer
+        className="no-print border-t py-6"
+        style={{
+          borderColor: 'var(--gc-border)',
+          backgroundColor: 'color-mix(in srgb, var(--gc-surface) 75%, var(--gc-bg))',
+        }}
+      >
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
-          <p className="text-xs text-slate-600 dark:text-zinc-400">
-            © 2026 <strong className="font-semibold text-slate-900 dark:text-zinc-100">GearCheck</strong> - Developed by{' '}
-            <strong className="font-semibold text-slate-900 dark:text-zinc-100">iloilee</strong>
+          <p className="text-xs" style={{ color: 'var(--gc-muted)' }}>
+            © 2026 <strong className="font-semibold" style={{ color: 'var(--gc-text)' }}>GearCheck</strong> - Developed by{' '}
+            <strong className="font-semibold" style={{ color: 'var(--gc-text)' }}>iloilee</strong>
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-600 dark:text-zinc-400">
-            <Link to="/guide" className="hover:text-cyan-600 dark:hover:text-cyan-400">{t.nav.guide}</Link>
-            <Link to="/about" className="hover:text-cyan-600 dark:hover:text-cyan-400">{t.nav.about}</Link>
-            <Link to="/privacy" className="hover:text-cyan-600 dark:hover:text-cyan-400">{t.nav.privacy}</Link>
+          <div className="flex flex-wrap items-center gap-5 text-xs font-medium" style={{ color: 'var(--gc-muted)' }}>
+            <Link to="/guide" className="transition hover:text-[var(--gc-accent)]">{t.nav.guide}</Link>
+            <Link to="/about" className="transition hover:text-[var(--gc-accent)]">{t.nav.about}</Link>
+            <Link to="/privacy" className="transition hover:text-[var(--gc-accent)]">{t.nav.privacy}</Link>
           </div>
         </div>
       </footer>

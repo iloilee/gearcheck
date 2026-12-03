@@ -13,9 +13,18 @@ export function ThemeToggle() {
       aria-label={theme === 'dark' ? t.common.themeLight : t.common.themeDark}
       title={theme === 'dark' ? t.common.themeLight : t.common.themeDark}
       data-testid="theme-toggle"
-      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:border-cyan-500 hover:text-cyan-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-cyan-400 dark:hover:text-cyan-300"
+      className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition hover:border-[var(--gc-accent)]"
+      style={{
+        borderColor: 'var(--gc-border)',
+        backgroundColor: 'var(--gc-surface)',
+        color: 'var(--gc-text)',
+      }}
     >
-      {theme === 'dark' ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-indigo-600" />}
+      {theme === 'dark' ? (
+        <Sun className="h-3.5 w-3.5" style={{ color: 'var(--gc-accent)' }} />
+      ) : (
+        <Moon className="h-3.5 w-3.5" style={{ color: 'var(--gc-accent)' }} />
+      )}
       <span className="hidden sm:inline">{theme === 'dark' ? 'Dark' : 'Light'}</span>
     </button>
   );
@@ -30,11 +39,16 @@ export function LanguageToggle() {
       onClick={toggleLocale}
       aria-label="Toggle language"
       data-testid="lang-toggle"
-      className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-mono font-semibold text-slate-700 transition hover:border-cyan-500 hover:text-cyan-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:border-cyan-400 dark:hover:text-cyan-300"
+      className="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 font-mono text-xs font-semibold transition hover:border-[var(--gc-accent)]"
+      style={{
+        borderColor: 'var(--gc-border)',
+        backgroundColor: 'var(--gc-surface)',
+        color: 'var(--gc-text)',
+      }}
     >
-      <span className={locale === 'vi' ? 'text-cyan-600 dark:text-cyan-400' : 'opacity-50'}>VI</span>
-      <span className="opacity-40">/</span>
-      <span className={locale === 'en' ? 'text-cyan-600 dark:text-cyan-400' : 'opacity-50'}>EN</span>
+      <span style={{ color: locale === 'vi' ? 'var(--gc-accent)' : 'var(--gc-muted)' }}>VI</span>
+      <span style={{ color: 'var(--gc-muted)' }}>/</span>
+      <span style={{ color: locale === 'en' ? 'var(--gc-accent)' : 'var(--gc-muted)' }}>EN</span>
     </button>
   );
 }
@@ -44,7 +58,8 @@ export function BackToHubLink({ to }: { to: string }) {
   return (
     <Link
       to={to}
-      className="inline-flex items-center gap-1.5 text-xs font-medium text-cyan-600 hover:text-cyan-500 dark:text-cyan-400 dark:hover:text-cyan-300"
+      className="inline-flex items-center gap-1.5 text-xs font-medium hover:underline"
+      style={{ color: 'var(--gc-accent)' }}
     >
       ← {t.common.backToHub}
     </Link>
