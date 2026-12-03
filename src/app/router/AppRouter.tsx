@@ -1,8 +1,11 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from '../../components/navigation/Layout';
+import { AboutPage } from '../../pages/AboutPage';
+import { FullTestPage } from '../../pages/FullTestPage';
+import { GuidePage } from '../../pages/GuidePage';
 import { HomePage } from '../../pages/HomePage';
 import { NotFoundPage } from '../../pages/NotFoundPage';
-import { ModulePlaceholderPage } from '../../pages/ModulePlaceholderPage';
+import { PrivacyPage } from '../../pages/PrivacyPage';
 import { DisplayHubPage } from '../../modules/display/DisplayHubPage';
 import { DisplayTestPage } from '../../modules/display/DisplayTestPage';
 import { DISPLAY_TEST_CATALOG } from '../../modules/display/utils/displayMetrics';
@@ -47,10 +50,10 @@ export function AppRouter() {
             />
           ))}
 
-          <Route path="/full-test" element={<ModulePlaceholderPage title="Full Gear Check" path="/full-test" />} />
-          <Route path="/about" element={<ModulePlaceholderPage title="About" path="/about" />} />
-          <Route path="/guide" element={<ModulePlaceholderPage title="Guide" path="/guide" />} />
-          <Route path="/privacy" element={<ModulePlaceholderPage title="Privacy" path="/privacy" />} />
+          <Route path="/full-test" element={<FullTestPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/guide" element={<GuidePage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Layout>
