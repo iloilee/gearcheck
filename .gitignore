@@ -30,6 +30,7 @@ playwright/.cache/
 .idea/
 .DS_Store
 *.tsbuildinfo
+*.tsbuildinfo
 Thumbs.db
 *.log
 npm-debug.log*

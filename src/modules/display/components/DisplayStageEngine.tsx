@@ -1,22 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Eye, EyeOff, Maximize, Minimize, Pause, Play, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye, EyeOff, Maximize2, Minimize2, Pause, Play, X } from 'lucide-react';
 import { useLanguage } from '../../../app/providers/AppProviders';
 import { useFullscreen } from '../../../components/fullscreen/useFullscreen';
-import type { StagePattern } from './DisplayCanvasPatterns';
+import type { DisplayPattern } from './DisplayCanvasPatterns';
 
-export interface DisplayStageEngineProps {
-  patterns: StagePattern[];
+interface DisplayStageEngineProps {
+  patterns: DisplayPattern[];
   isOpen: boolean;
   initialIndex?: number;
   onClose: () => void;
 }
 
-export function DisplayStageEngine({
-  patterns,
-  isOpen,
-  initialIndex = 0,
-  onClose,
-}: DisplayStageEngineProps) {
+export function DisplayStageEngine({ patterns, isOpen, initialIndex = 0, onClose }: DisplayStageEngineProps) {
   const { t } = useLanguage();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const { isFullscreen, isSupported, toggleFullscreen, exitFullscreen } = useFullscreen(stageRef);
@@ -34,19 +29,21 @@ export function DisplayStageEngine({
     }
   }, [isOpen, initialIndex]);
 
-  const scheduleHide = useCallback(() => {
+  const scheduleHudHide = useCallback(() => {
     if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
     setHudVisible(true);
-    hideTimerRef.current = window.setTimeout(() => setHudVisible(false), 2500);
+    hideTimerRef.current = window.setTimeout(() => {
+      setHudVisible(false);
+    }, 2500);
   }, []);
 
   const goNext = useCallback(() => {
-    if (patterns.length <= 1) return;
+    if (patterns.length === 0) return;
     setIndex((prev) => (prev + 1) % patterns.length);
   }, [patterns.length]);
 
   const goPrev = useCallback(() => {
-    if (patterns.length <= 1) return;
+    if (patterns.length === 0) return;
     setIndex((prev) => (prev - 1 + patterns.length) % patterns.length);
   }, [patterns.length]);
 
@@ -60,11 +57,11 @@ export function DisplayStageEngine({
 
   useEffect(() => {
     if (!isOpen) return;
-    scheduleHide();
+    scheduleHudHide();
     return () => {
       if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
     };
-  }, [isOpen, scheduleHide]);
+  }, [isOpen, scheduleHudHide]);
 
   useEffect(() => {
     if (!isOpen || !autoCycle || patterns.length <= 1) return;
@@ -108,8 +105,10 @@ export function DisplayStageEngine({
     <div
       ref={stageRef}
       data-testid="display-stage"
-      onMouseMove={scheduleHide}
-      onClick={goNext}
+      onMouseMove={scheduleHudHide}
+      onClick={() => {
+        if (patterns.length > 1) goNext();
+      }}
       className="fixed inset-0 z-50 select-none overflow-hidden bg-black"
     >
       {current.render()}
@@ -131,10 +130,8 @@ export function DisplayStageEngine({
           </button>
         )}
 
-        <div className="px-2 font-mono">
-          <span className="font-semibold text-cyan-300" data-testid="display-pattern-label">
-            {current.label}
-          </span>
+        <div className="px-2 font-mono" data-testid="display-stage-label">
+          <span className="font-semibold text-cyan-300">{current.label}</span>
           {patterns.length > 1 && (
             <span className="ml-2 text-zinc-400">
               {index + 1}/{patterns.length}
@@ -147,7 +144,6 @@ export function DisplayStageEngine({
             type="button"
             onClick={goNext}
             aria-label="Next pattern"
-            data-testid="display-next-pattern"
             className="rounded-lg border border-zinc-700 p-1.5 hover:border-cyan-400 hover:text-cyan-300"
           >
             <ChevronRight className="h-4 w-4" />
@@ -190,7 +186,7 @@ export function DisplayStageEngine({
               onClick={() => void toggleFullscreen()}
               className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 px-2.5 py-1 hover:border-cyan-400 hover:text-cyan-300"
             >
-              {isFullscreen ? <Minimize className="h-3.5 w-3.5" /> : <Maximize className="h-3.5 w-3.5" />}
+              {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
               <span>{isFullscreen ? t.common.exitFullscreen : t.common.fullscreen}</span>
             </button>
           )}

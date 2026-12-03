@@ -6,6 +6,11 @@ export interface BilingualText {
   en: string;
 }
 
+export interface BilingualText {
+  vi: string;
+  en: string;
+}
+
 export type TestStatus = 'passed' | 'warning' | 'not_tested' | 'not_supported';
 export type MeasurementSource = 'automated' | 'manual';
 
