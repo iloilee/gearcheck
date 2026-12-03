@@ -29,6 +29,15 @@ export function DisplayStageEngine({ patterns, isOpen, initialIndex = 0, onClose
     }
   }, [isOpen, initialIndex]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const prevOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    return () => {
+      document.documentElement.style.overflow = prevOverflow;
+    };
+  }, [isOpen]);
+
   const scheduleHudHide = useCallback(() => {
     if (hideTimerRef.current) window.clearTimeout(hideTimerRef.current);
     setHudVisible(true);

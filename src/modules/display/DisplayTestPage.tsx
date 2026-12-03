@@ -7,6 +7,7 @@ import { SeoHead } from '../../components/common/SeoHead';
 import { TestShell } from '../../components/common/TestShell';
 import { NotFoundPage } from '../../pages/NotFoundPage';
 import { DisplayStageEngine } from './components/DisplayStageEngine';
+import { requestDocumentFullscreen } from '../../components/fullscreen/useFullscreen';
 import { getDisplayPatternsForSlug } from './components/DisplayCanvasPatterns';
 import {
   MotionPursuitPanel,
@@ -42,6 +43,7 @@ export function DisplayTestPage({ slug }: { slug: DisplayTestSlug }) {
             <button
               type="button"
               onClick={() => {
+                requestDocumentFullscreen();
                 setStartIdx(0);
                 setStageOpen(true);
               }}
@@ -70,6 +72,7 @@ export function DisplayTestPage({ slug }: { slug: DisplayTestSlug }) {
                     key={p.id}
                     type="button"
                     onClick={() => {
+                      requestDocumentFullscreen();
                       setStartIdx(idx);
                       setStageOpen(true);
                     }}

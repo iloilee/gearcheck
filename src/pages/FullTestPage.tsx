@@ -15,6 +15,7 @@ import { SeoHead } from '../components/common/SeoHead';
 import { SourceBadge, StatusBadge } from '../components/common/StatusBadge';
 import { getDisplayPatternsForSlug } from '../modules/display/components/DisplayCanvasPatterns';
 import { DisplayStageEngine } from '../modules/display/components/DisplayStageEngine';
+import { requestDocumentFullscreen } from '../components/fullscreen/useFullscreen';
 import { estimateRefreshRate, getScreenInfo } from '../modules/display/utils/displayMetrics';
 import { VirtualKeyboard } from '../modules/keyboard/components/VirtualKeyboard';
 import { useKeyboardEngine } from '../modules/keyboard/hooks/useKeyboardEngine';
@@ -342,7 +343,10 @@ export function FullTestPage() {
               </div>
               <button
                 type="button"
-                onClick={() => setStageOpen(true)}
+                onClick={() => {
+                  requestDocumentFullscreen();
+                  setStageOpen(true);
+                }}
                 className="inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-cyan-500 dark:bg-cyan-500 dark:text-zinc-950"
               >
                 <Maximize2 className="h-4 w-4" />

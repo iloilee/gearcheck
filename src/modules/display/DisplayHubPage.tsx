@@ -5,6 +5,7 @@ import { useLanguage } from '../../app/providers/AppProviders';
 import { DisclaimerBanner } from '../../components/common/DisclaimerBanner';
 import { SeoHead } from '../../components/common/SeoHead';
 import { DisplayStageEngine } from './components/DisplayStageEngine';
+import { requestDocumentFullscreen } from '../../components/fullscreen/useFullscreen';
 import { getDisplayPatternsForSlug } from './components/DisplayCanvasPatterns';
 import { DISPLAY_TEST_CATALOG, type DisplayGroupKey } from './utils/displayMetrics';
 
@@ -37,7 +38,10 @@ export function DisplayHubPage() {
 
             <button
               type="button"
-              onClick={() => setQuickOpen(true)}
+              onClick={() => {
+                requestDocumentFullscreen();
+                setQuickOpen(true);
+              }}
               data-testid="quick-display-fullscreen"
               className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-cyan-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-cyan-500 dark:bg-cyan-500 dark:text-zinc-950 dark:hover:bg-cyan-400"
             >
