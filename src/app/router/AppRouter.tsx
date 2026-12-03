@@ -9,18 +9,9 @@ import { DISPLAY_TEST_CATALOG } from '../../modules/display/utils/displayMetrics
 import { KeyboardHubPage } from '../../modules/keyboard/KeyboardHubPage';
 import { KeyboardTestPage } from '../../modules/keyboard/KeyboardTestPage';
 import { KEYBOARD_TEST_CATALOG } from '../../modules/keyboard/utils/keyboardMetrics';
-
-const MOUSE_ROUTES = [
-  'button-test',
-  'double-click',
-  'click-rate',
-  'scroll-test',
-  'scroll-jump',
-  'movement',
-  'drag-test',
-  'polling-rate',
-  'dpi-test',
-];
+import { MouseHubPage } from '../../modules/mouse/MouseHubPage';
+import { MouseTestPage } from '../../modules/mouse/MouseTestPage';
+import { MOUSE_TEST_CATALOG } from '../../modules/mouse/utils/mouseMetrics';
 
 export function AppRouter() {
   return (
@@ -47,12 +38,12 @@ export function AppRouter() {
             />
           ))}
 
-          <Route path="/mouse" element={<ModulePlaceholderPage title="Mouse Test" path="/mouse" />} />
-          {MOUSE_ROUTES.map((slug) => (
+          <Route path="/mouse" element={<MouseHubPage />} />
+          {MOUSE_TEST_CATALOG.map((item) => (
             <Route
-              key={slug}
-              path={`/mouse/${slug}`}
-              element={<ModulePlaceholderPage title={`Mouse: ${slug}`} path={`/mouse/${slug}`} />}
+              key={item.slug}
+              path={`/mouse/${item.slug}`}
+              element={<MouseTestPage slug={item.slug} />}
             />
           ))}
 
