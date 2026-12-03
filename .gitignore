@@ -29,6 +29,7 @@ playwright/.cache/
 !.vscode/extensions.json
 .idea/
 .DS_Store
+*.tsbuildinfo
 Thumbs.db
 *.log
 npm-debug.log*
