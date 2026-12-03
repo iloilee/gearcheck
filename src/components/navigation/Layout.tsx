@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { CheckCircle2, ClipboardList, Keyboard, Menu, Monitor, Mouse, ShieldCheck, X } from 'lucide-react';
+import { CheckCircle2, ClipboardList, Keyboard, Menu, Monitor, Mouse, X } from 'lucide-react';
 import { useLanguage } from '../../app/providers/AppProviders';
 import { LanguageToggle, ThemeToggle } from '../common/Controls';
 
@@ -23,12 +23,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-500/40 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 group-hover:border-cyan-400">
               <CheckCircle2 className="h-4.5 w-4.5" />
             </span>
-            <div className="leading-tight">
-              <span className="block text-sm font-bold tracking-tight">GearCheck</span>
-              <span className="hidden sm:block text-[10px] font-mono text-slate-500 dark:text-zinc-400">
-                gear.anubis.id.vn
-              </span>
-            </div>
+            <span className="text-sm font-bold tracking-tight">GearCheck</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
@@ -98,15 +93,10 @@ export function Layout({ children }: { children: ReactNode }) {
 
       <footer className="no-print border-t border-slate-200/80 bg-white/80 py-6 dark:border-zinc-800/80 dark:bg-zinc-950/90">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-medium text-emerald-700 dark:text-emerald-400">
-              <ShieldCheck className="h-4 w-4" />
-              <span>{t.brand.clientOnlyBadge}</span>
-            </div>
-            <p className="text-xs text-slate-500 dark:text-zinc-400">
-              {t.brand.name} · {t.brand.slogan}
-            </p>
-          </div>
+          <p className="text-xs text-slate-600 dark:text-zinc-400">
+            © 2026 <strong className="font-semibold text-slate-900 dark:text-zinc-100">GearCheck</strong> - Developed by{' '}
+            <strong className="font-semibold text-slate-900 dark:text-zinc-100">iloilee</strong>
+          </p>
 
           <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-slate-600 dark:text-zinc-400">
             <Link to="/guide" className="hover:text-cyan-600 dark:hover:text-cyan-400">{t.nav.guide}</Link>
