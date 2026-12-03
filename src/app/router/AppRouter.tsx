@@ -6,17 +6,9 @@ import { ModulePlaceholderPage } from '../../pages/ModulePlaceholderPage';
 import { DisplayHubPage } from '../../modules/display/DisplayHubPage';
 import { DisplayTestPage } from '../../modules/display/DisplayTestPage';
 import { DISPLAY_TEST_CATALOG } from '../../modules/display/utils/displayMetrics';
-
-const KEYBOARD_ROUTES = [
-  'key-test',
-  'rollover',
-  'ghosting',
-  'stuck-key',
-  'double-press',
-  'response-time',
-  'key-groups',
-  'layout',
-];
+import { KeyboardHubPage } from '../../modules/keyboard/KeyboardHubPage';
+import { KeyboardTestPage } from '../../modules/keyboard/KeyboardTestPage';
+import { KEYBOARD_TEST_CATALOG } from '../../modules/keyboard/utils/keyboardMetrics';
 
 const MOUSE_ROUTES = [
   'button-test',
@@ -46,12 +38,12 @@ export function AppRouter() {
             />
           ))}
 
-          <Route path="/keyboard" element={<ModulePlaceholderPage title="Keyboard Test" path="/keyboard" />} />
-          {KEYBOARD_ROUTES.map((slug) => (
+          <Route path="/keyboard" element={<KeyboardHubPage />} />
+          {KEYBOARD_TEST_CATALOG.map((item) => (
             <Route
-              key={slug}
-              path={`/keyboard/${slug}`}
-              element={<ModulePlaceholderPage title={`Keyboard: ${slug}`} path={`/keyboard/${slug}`} />}
+              key={item.slug}
+              path={`/keyboard/${item.slug}`}
+              element={<KeyboardTestPage slug={item.slug} />}
             />
           ))}
 
