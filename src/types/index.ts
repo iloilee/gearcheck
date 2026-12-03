@@ -1,6 +1,11 @@
 export type Locale = 'vi' | 'en';
 export type Theme = 'dark' | 'light';
 
+export interface BilingualText {
+  vi: string;
+  en: string;
+}
+
 export type TestStatus = 'passed' | 'warning' | 'not_tested' | 'not_supported';
 export type MeasurementSource = 'automated' | 'manual';
 

@@ -2,24 +2,10 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Layout } from '../../components/navigation/Layout';
 import { HomePage } from '../../pages/HomePage';
 import { NotFoundPage } from '../../pages/NotFoundPage';
-import { PlaceholderPage } from '../../pages/PlaceholderPage';
-
-const DISPLAY_ROUTES = [
-  'pixel-test',
-  'color-test',
-  'uniformity',
-  'gradient',
-  'contrast',
-  'brightness',
-  'gamma',
-  'sharpness',
-  'viewing-angle',
-  'backlight-bleed',
-  'resolution',
-  'refresh-rate',
-  'motion-test',
-  'aspect-ratio',
-];
+import { ModulePlaceholderPage } from '../../pages/ModulePlaceholderPage';
+import { DisplayHubPage } from '../../modules/display/DisplayHubPage';
+import { DisplayTestPage } from '../../modules/display/DisplayTestPage';
+import { DISPLAY_TEST_CATALOG } from '../../modules/display/utils/displayMetrics';
 
 const KEYBOARD_ROUTES = [
   'key-test',
@@ -50,37 +36,38 @@ export function AppRouter() {
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/display" element={<PlaceholderPage title="Display Test" path="/display" />} />
-          {DISPLAY_ROUTES.map((slug) => (
+
+          <Route path="/display" element={<DisplayHubPage />} />
+          {DISPLAY_TEST_CATALOG.map((item) => (
             <Route
-              key={slug}
-              path={`/display/${slug}`}
-              element={<PlaceholderPage title={`Display: ${slug}`} path={`/display/${slug}`} />}
+              key={item.slug}
+              path={`/display/${item.slug}`}
+              element={<DisplayTestPage slug={item.slug} />}
             />
           ))}
 
-          <Route path="/keyboard" element={<PlaceholderPage title="Keyboard Test" path="/keyboard" />} />
+          <Route path="/keyboard" element={<ModulePlaceholderPage title="Keyboard Test" path="/keyboard" />} />
           {KEYBOARD_ROUTES.map((slug) => (
             <Route
               key={slug}
               path={`/keyboard/${slug}`}
-              element={<PlaceholderPage title={`Keyboard: ${slug}`} path={`/keyboard/${slug}`} />}
+              element={<ModulePlaceholderPage title={`Keyboard: ${slug}`} path={`/keyboard/${slug}`} />}
             />
           ))}
 
-          <Route path="/mouse" element={<PlaceholderPage title="Mouse Test" path="/mouse" />} />
+          <Route path="/mouse" element={<ModulePlaceholderPage title="Mouse Test" path="/mouse" />} />
           {MOUSE_ROUTES.map((slug) => (
             <Route
               key={slug}
               path={`/mouse/${slug}`}
-              element={<PlaceholderPage title={`Mouse: ${slug}`} path={`/mouse/${slug}`} />}
+              element={<ModulePlaceholderPage title={`Mouse: ${slug}`} path={`/mouse/${slug}`} />}
             />
           ))}
 
-          <Route path="/full-test" element={<PlaceholderPage title="Full Gear Check" path="/full-test" />} />
-          <Route path="/about" element={<PlaceholderPage title="About" path="/about" />} />
-          <Route path="/guide" element={<PlaceholderPage title="Guide" path="/guide" />} />
-          <Route path="/privacy" element={<PlaceholderPage title="Privacy" path="/privacy" />} />
+          <Route path="/full-test" element={<ModulePlaceholderPage title="Full Gear Check" path="/full-test" />} />
+          <Route path="/about" element={<ModulePlaceholderPage title="About" path="/about" />} />
+          <Route path="/guide" element={<ModulePlaceholderPage title="Guide" path="/guide" />} />
+          <Route path="/privacy" element={<ModulePlaceholderPage title="Privacy" path="/privacy" />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Layout>
