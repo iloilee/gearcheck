@@ -71,8 +71,8 @@ export function HomePage() {
         rawTitle
         title={
           locale === 'vi'
-            ? 'GearCheck — Kiểm tra Màn hình, Bàn phím & Chuột Online'
-            : 'GearCheck — Online Display, Keyboard & Mouse Tester'
+            ? 'GearCheck | Kiểm tra Màn hình, Bàn phím & Chuột Online'
+            : 'GearCheck | Online PC Hardware Testing Toolkit'
         }
         description={t.home.heroDesc}
         path="/"
