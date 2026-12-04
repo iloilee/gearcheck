@@ -68,7 +68,12 @@ export function HomePage() {
   return (
     <>
       <SeoHead
-        title={locale === 'vi' ? 'Kiểm tra Màn hình, Bàn phím & Chuột Online' : 'Online PC Hardware Testing Toolkit'}
+        rawTitle
+        title={
+          locale === 'vi'
+            ? 'GearCheck — Kiểm tra Màn hình, Bàn phím & Chuột Online'
+            : 'GearCheck — Online Display, Keyboard & Mouse Tester'
+        }
         description={t.home.heroDesc}
         path="/"
       />

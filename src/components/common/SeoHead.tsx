@@ -4,11 +4,12 @@ interface SeoHeadProps {
   title: string;
   description: string;
   path?: string;
+  rawTitle?: boolean;
 }
 
-export function SeoHead({ title, description, path = '/' }: SeoHeadProps) {
+export function SeoHead({ title, description, path = '/', rawTitle = false }: SeoHeadProps) {
   useEffect(() => {
-    document.title = `${title} | GearCheck`;
+    document.title = rawTitle ? title : `${title} | GearCheck`;
 
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {
@@ -25,7 +26,7 @@ export function SeoHead({ title, description, path = '/' }: SeoHeadProps) {
       document.head.appendChild(canonical);
     }
     canonical.setAttribute('href', `https://gear.anubis.id.vn${path}`);
-  }, [title, description, path]);
+  }, [title, description, path, rawTitle]);
 
   return null;
 }
