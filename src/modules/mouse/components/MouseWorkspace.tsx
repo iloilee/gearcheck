@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Lock, Move, RotateCcw, Ruler } from 'lucide-react';
 import { useLanguage } from '../../../app/providers/AppProviders';
 import { useMouseEngine } from '../hooks/useMouseEngine';
@@ -28,16 +28,19 @@ export function MouseWorkspace({ mode = 'hub' }: MouseWorkspaceProps) {
 
   const dpiResult = estimateDpi(engine.dpiAccumulatedPx, dpiDistanceInput, dpiUnit);
 
+  useEffect(() => {
+    const onLockChange = () => {
+      setPointerLocked(document.pointerLockElement === movePadRef.current);
+    };
+    document.addEventListener('pointerlockchange', onLockChange);
+    return () => document.removeEventListener('pointerlockchange', onLockChange);
+  }, []);
+
   const requestLock = () => {
     const el = movePadRef.current;
     if (!el || !el.requestPointerLock) return;
     try {
       el.requestPointerLock();
-      setPointerLocked(true);
-      const onLockChange = () => {
-        setPointerLocked(document.pointerLockElement === el);
-      };
-      document.addEventListener('pointerlockchange', onLockChange, { once: false });
     } catch {
       // Ignore if blocked
     }
@@ -111,10 +114,11 @@ export function MouseWorkspace({ mode = 'hub' }: MouseWorkspaceProps) {
                 max={250}
                 step={5}
                 value={thresholdMs}
+                aria-label={t.mouse.doubleClickThreshold}
                 onChange={(e) => setThresholdMs(Number(e.target.value))}
                 className="w-36 accent-[var(--gc-accent)]"
               />
-              <span className="font-mono font-bold text-[var(--gc-accent)]">{thresholdMs} ms</span>
+              <span className="shrink-0 whitespace-nowrap font-mono font-bold text-[var(--gc-accent-text)]">{thresholdMs} ms</span>
             </div>
             <p className="text-xs text-[var(--gc-muted)]">{t.mouse.doubleClickNote}</p>
           </div>
@@ -124,7 +128,7 @@ export function MouseWorkspace({ mode = 'hub' }: MouseWorkspaceProps) {
       {/* Main Interactive Grid */}
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Left: SVG Mouse + Button Table */}
-        <div className="flex flex-col items-center justify-between gap-4 rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-5">
+        <div className="flex flex-col items-center justify-start gap-4 rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-5 lg:sticky lg:top-20 lg:self-start">
           <InteractiveMouseSvg
             layoutMode={layoutMode}
             activeButtons={engine.activeButtons}
@@ -166,7 +170,7 @@ export function MouseWorkspace({ mode = 'hub' }: MouseWorkspaceProps) {
             }}
             className="flex h-48 cursor-crosshair select-none flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[color-mix(in_srgb,var(--gc-accent)_45%,transparent)] bg-[var(--gc-accent-soft)] p-6 text-center transition hover:border-[var(--gc-accent)]"
           >
-            <p className="text-sm font-semibold text-[var(--gc-accent)]">
+            <p className="text-sm font-semibold text-[var(--gc-accent-text)]">
               {locale === 'vi'
                 ? 'Nhấn chuột Trái / Phải / Giữa / Nút phụ hoặc Cuộn con lăn tại đây'
                 : 'Click Left / Right / Middle / Side Buttons or Scroll Wheel inside this pad'}
@@ -198,7 +202,7 @@ export function MouseWorkspace({ mode = 'hub' }: MouseWorkspaceProps) {
               <p
                 data-testid="mouse-double-warnings"
                 className={`mt-1 font-mono text-xl font-bold tabular-nums ${
-                  engine.totalDoubleClickWarnings > 0 ? 'text-amber-500' : ''
+                  engine.totalDoubleClickWarnings > 0 ? 'text-amber-700 dark:text-amber-400' : ''
                 }`}
               >
                 {engine.totalDoubleClickWarnings}
@@ -209,7 +213,7 @@ export function MouseWorkspace({ mode = 'hub' }: MouseWorkspaceProps) {
               <p
                 data-testid="mouse-scroll-jumps"
                 className={`mt-1 font-mono text-xl font-bold tabular-nums ${
-                  engine.scrollJumps > 0 ? 'text-amber-500' : ''
+                  engine.scrollJumps > 0 ? 'text-amber-700 dark:text-amber-400' : ''
                 }`}
               >
                 {engine.scrollJumps}
@@ -263,7 +267,7 @@ export function MouseWorkspace({ mode = 'hub' }: MouseWorkspaceProps) {
                 <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4 font-mono text-xs">
                   <div>
                     <span className="block text-[var(--gc-muted)]">Polling Est.</span>
-                    <span className="text-base font-bold text-[var(--gc-accent)]">
+                    <span className="text-base font-bold text-[var(--gc-accent-text)]">
                       {engine.pollingStats.hz} Hz
                     </span>
                   </div>
@@ -293,39 +297,39 @@ export function MouseWorkspace({ mode = 'hub' }: MouseWorkspaceProps) {
                 </span>
                 <span className="font-mono text-xs">
                   {dragState === 'dropped' && (
-                    <span className="text-emerald-500">
+                    <span className="text-emerald-700 dark:text-emerald-400">
                       {locale === 'vi' ? '✓ Kéo thả thành công' : '✓ Drag completed cleanly'}
                     </span>
                   )}
                   {dragState === 'failed' && (
-                    <span className="text-amber-500">
+                    <span className="text-amber-700 dark:text-amber-400">
                       {locale === 'vi' ? '⚠ Nhả chuột trước khi tới đích' : '⚠ Dropped before reaching target'}
                     </span>
                   )}
                 </span>
               </div>
               <div
-                onMouseUp={() => {
+                onPointerUp={() => {
                   if (dragState === 'dragging') setDragState('failed');
                 }}
                 className="grid grid-cols-2 gap-4"
               >
                 <div
-                  onMouseDown={() => setDragState('dragging')}
-                  className={`flex h-20 cursor-grab select-none items-center justify-center rounded-xl border text-xs font-semibold transition ${
+                  onPointerDown={() => setDragState('dragging')}
+                  className={`flex h-20 cursor-grab touch-none select-none items-center justify-center rounded-xl border px-2 text-center text-xs font-semibold transition ${
                     dragState === 'dragging'
-                      ? 'border-[var(--gc-accent)] bg-[var(--gc-accent-soft)] text-[var(--gc-accent)]'
+                      ? 'border-[var(--gc-accent)] bg-[var(--gc-accent-soft)] text-[var(--gc-accent-text)]'
                       : 'border-[var(--gc-border)] bg-[var(--gc-bg)] text-[var(--gc-text)]'
                   }`}
                 >
                   {locale === 'vi' ? '1. Nhấn giữ khối này và kéo →' : '1. Hold here & drag →'}
                 </div>
                 <div
-                  onMouseUp={(e) => {
+                  onPointerUp={(e) => {
                     e.stopPropagation();
                     if (dragState === 'dragging') setDragState('dropped');
                   }}
-                  className="flex h-20 items-center justify-center rounded-xl border-2 border-dashed border-emerald-500/40 bg-emerald-500/5 text-xs font-semibold text-emerald-700 dark:text-emerald-300"
+                  className="flex h-20 items-center justify-center rounded-xl border-2 border-dashed border-emerald-500/40 bg-emerald-500/5 px-2 text-center text-xs font-semibold text-emerald-700 dark:text-emerald-300"
                 >
                   {locale === 'vi' ? '2. Thả chuột vào đây' : '2. Drop inside here'}
                 </div>
@@ -372,7 +376,7 @@ export function MouseWorkspace({ mode = 'hub' }: MouseWorkspaceProps) {
                 <span className="font-mono text-[var(--gc-muted)]">
                   Recorded: {Math.round(engine.dpiAccumulatedPx)} px
                 </span>
-                <span className="font-mono text-sm font-bold text-[var(--gc-accent)]">
+                <span className="font-mono text-sm font-bold text-[var(--gc-accent-text)]">
                   ≈ {dpiResult.dpi} DPI
                 </span>
               </div>
@@ -381,9 +385,9 @@ export function MouseWorkspace({ mode = 'hub' }: MouseWorkspaceProps) {
 
           {/* Event History */}
           <div className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--gc-muted)]">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--gc-muted)]">
               {locale === 'vi' ? 'Nhật ký sự kiện chuột' : 'Mouse Event History'}
-            </h3>
+            </h2>
             <div className="mt-2 max-h-36 overflow-y-auto font-mono text-xs">
               {engine.history.length === 0 ? (
                 <p className="text-[var(--gc-muted)]">
@@ -396,7 +400,7 @@ export function MouseWorkspace({ mode = 'hub' }: MouseWorkspaceProps) {
                       key={item.id}
                       className="flex items-center justify-between rounded border border-[var(--gc-border)] bg-[var(--gc-bg)] px-2.5 py-1"
                     >
-                      <span className={item.warning ? 'font-semibold text-amber-500' : ''}>
+                      <span className={item.warning ? 'font-semibold text-amber-700 dark:text-amber-400' : ''}>
                         [{item.label}] {item.detail}
                       </span>
                       <span className="text-[var(--gc-muted)]">{item.timeLabel}</span>

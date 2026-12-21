@@ -16,7 +16,7 @@ export function KeyboardHubPage() {
       <SeoHead title={t.keyboard.hubTitle} description={t.keyboard.hubDesc} path="/keyboard" />
       <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
         <section className="rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-6">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--gc-accent)]">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--gc-accent-text)]">
             <Keyboard className="h-4 w-4" />
             <span>Keyboard Diagnostics · 8 Routes</span>
           </div>
@@ -46,15 +46,12 @@ export function KeyboardHubPage() {
                     className="gc-card-interactive group rounded-xl p-5 hover:-translate-y-0.5"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-bold transition-colors group-hover:text-[var(--gc-accent)]">
+                      <h3 className="text-sm font-bold transition-colors group-hover:text-[var(--gc-accent-text)]">
                         {item.title[locale]}
                       </h3>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-[var(--gc-muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--gc-accent)]" />
+                      <ArrowRight className="h-4 w-4 shrink-0 text-[var(--gc-muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--gc-accent-text)]" />
                     </div>
                     <p className="mt-1.5 text-xs text-[var(--gc-muted)]">{item.description[locale]}</p>
-                    <p className="mt-3 font-mono text-[11px] text-[var(--gc-muted)] opacity-75">
-                      /keyboard/{item.slug}
-                    </p>
                   </Link>
                 ))}
               </div>

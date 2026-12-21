@@ -15,7 +15,7 @@ export function KeyboardWorkspace({ mode = 'hub' }: KeyboardWorkspaceProps) {
   const { locale, t } = useLanguage();
   const [layout, setLayout] = useState<KeyboardLayoutId>('ansi-full');
   const [osMode, setOsMode] = useState<OsLegendMode>('windows');
-  const [preventDefaults, setPreventDefaults] = useState(true);
+  const [preventDefaults, setPreventDefaults] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [chatterThreshold, setChatterThreshold] = useState(80);
   const [groupFilter, setGroupFilter] = useState<KeyGroupFilter>('all');
@@ -92,7 +92,7 @@ export function KeyboardWorkspace({ mode = 'hub' }: KeyboardWorkspaceProps) {
             onClick={() => setSoundEnabled((s) => !s)}
             className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
               soundEnabled
-                ? 'border-[var(--gc-accent)] bg-[var(--gc-accent-soft)] text-[var(--gc-accent)]'
+                ? 'border-[var(--gc-accent)] bg-[var(--gc-accent-soft)] text-[var(--gc-accent-text)]'
                 : 'border-[var(--gc-border)] bg-[var(--gc-surface-2)] text-[var(--gc-muted)] hover:border-[var(--gc-accent)] hover:text-[var(--gc-text)]'
             }`}
           >
@@ -125,10 +125,11 @@ export function KeyboardWorkspace({ mode = 'hub' }: KeyboardWorkspaceProps) {
               max={200}
               step={5}
               value={chatterThreshold}
+              aria-label={locale === 'vi' ? 'Ngưỡng phát hiện Double-Press (ms)' : 'Double-Press Alert Threshold (ms)'}
               onChange={(e) => setChatterThreshold(Number(e.target.value))}
               className="w-36 accent-[var(--gc-accent)]"
             />
-            <span className="font-mono font-bold text-[var(--gc-accent)]">{chatterThreshold} ms</span>
+            <span className="shrink-0 whitespace-nowrap font-mono font-bold text-[var(--gc-accent-text)]">{chatterThreshold} ms</span>
           </div>
           <span className="text-[var(--gc-muted)]">
             {locale === 'vi'
@@ -147,7 +148,7 @@ export function KeyboardWorkspace({ mode = 'hub' }: KeyboardWorkspaceProps) {
               onClick={() => setGroupFilter(btn.id)}
               className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
                 groupFilter === btn.id
-                  ? 'border-[var(--gc-accent)] bg-[var(--gc-accent-soft)] text-[var(--gc-accent)]'
+                  ? 'border-[var(--gc-accent)] bg-[var(--gc-accent-soft)] text-[var(--gc-accent-text)]'
                   : 'border-[var(--gc-border)] bg-[var(--gc-surface)] text-[var(--gc-muted)] hover:border-[var(--gc-accent)] hover:text-[var(--gc-text)]'
               }`}
             >
@@ -167,7 +168,7 @@ export function KeyboardWorkspace({ mode = 'hub' }: KeyboardWorkspaceProps) {
         </div>
         <div className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-3.5">
           <p className="text-xs text-[var(--gc-muted)]">{t.keyboard.activeNow}</p>
-          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--gc-accent)]" data-testid="kb-active-count">
+          <p className="mt-1 font-mono text-2xl font-bold tabular-nums text-[var(--gc-accent-text)]" data-testid="kb-active-count">
             {engine.activeCodes.length}
           </p>
         </div>
@@ -187,7 +188,7 @@ export function KeyboardWorkspace({ mode = 'hub' }: KeyboardWorkspaceProps) {
           <p className="text-xs text-[var(--gc-muted)]">{t.keyboard.doublePressCount}</p>
           <p
             className={`mt-1 font-mono text-2xl font-bold tabular-nums ${
-              engine.totalChatterWarnings > 0 ? 'text-amber-500' : ''
+              engine.totalChatterWarnings > 0 ? 'text-amber-700 dark:text-amber-400' : ''
             }`}
           >
             {engine.totalChatterWarnings}
@@ -215,9 +216,9 @@ export function KeyboardWorkspace({ mode = 'hub' }: KeyboardWorkspaceProps) {
       {/* Event History & Live Details */}
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--gc-muted)]">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--gc-muted)]">
             {locale === 'vi' ? 'Phím vừa nhận & Thống kê độ trễ' : 'Last Event & Timing Stats'}
-          </h3>
+          </h2>
           <div className="mt-3 space-y-2 text-sm">
             <div className="flex justify-between">
               <span className="text-[var(--gc-muted)]">event.code</span>
@@ -246,9 +247,9 @@ export function KeyboardWorkspace({ mode = 'hub' }: KeyboardWorkspaceProps) {
         </div>
 
         <div className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-4 lg:col-span-2">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--gc-muted)]">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-[var(--gc-muted)]">
             {locale === 'vi' ? 'Lịch sử sự kiện phím (30 gần nhất)' : 'Key Event History (Latest 30)'}
-          </h3>
+          </h2>
           <div className="mt-3 max-h-40 overflow-y-auto font-mono text-xs" data-testid="kb-history-list">
             {engine.history.length === 0 ? (
               <p className="text-[var(--gc-muted)]">
@@ -265,7 +266,7 @@ export function KeyboardWorkspace({ mode = 'hub' }: KeyboardWorkspaceProps) {
                       <span
                         className={`rounded px-1.5 py-0.5 text-[10px] font-bold uppercase ${
                           item.type === 'down'
-                            ? 'bg-[var(--gc-accent-soft)] text-[var(--gc-accent)]'
+                            ? 'bg-[var(--gc-accent-soft)] text-[var(--gc-accent-text)]'
                             : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
                         }`}
                       >

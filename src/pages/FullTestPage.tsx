@@ -29,6 +29,9 @@ export function FullTestPage() {
 
   const [step, setStep] = useState(0); // 0: Display, 1: Keyboard, 2: Mouse, 3: Report
   const [stageOpen, setStageOpen] = useState(false);
+  const [kbPreventDefaults, setKbPreventDefaults] = useState(false);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [reportGeneratedAt, setReportGeneratedAt] = useState(() => new Date().toLocaleString());
 
   // Display visual checklist (manual user confirmation)
   const [pixelStatus, setPixelStatus] = useState<TestStatus>('not_tested');
@@ -44,8 +47,20 @@ export function FullTestPage() {
   const [testerNotes, setTesterNotes] = useState('');
   const [savedFlag, setSavedFlag] = useState(false);
 
-  const kbEngine = useKeyboardEngine({ enabled: step === 1, preventDefaults: true });
+  const kbEngine = useKeyboardEngine({ enabled: step === 1, preventDefaults: kbPreventDefaults });
   const mouseEngine = useMouseEngine(80);
+
+  useEffect(() => {
+    if (step === 3) {
+      setReportGeneratedAt(new Date().toLocaleString());
+    }
+  }, [step]);
+
+  useEffect(() => {
+    if (!confirmReset) return;
+    const id = window.setTimeout(() => setConfirmReset(false), 4000);
+    return () => window.clearTimeout(id);
+  }, [confirmReset]);
 
   // Sample refresh rate briefly during step 0
   useEffect(() => {
@@ -76,7 +91,6 @@ export function FullTestPage() {
     const manual = [pixelStatus, bleedStatus, colorStatus];
     if (manual.includes('warning')) return 'warning';
     if (manual.every((s) => s === 'passed')) return 'passed';
-    if (manual.some((s) => s === 'passed')) return 'warning';
     return 'not_tested';
   }, [pixelStatus, bleedStatus, colorStatus]);
 
@@ -236,6 +250,10 @@ export function FullTestPage() {
   };
 
   const resetAll = () => {
+    if (!confirmReset) {
+      setConfirmReset(true);
+      return;
+    }
     setPixelStatus('not_tested');
     setBleedStatus('not_tested');
     setColorStatus('not_tested');
@@ -244,6 +262,7 @@ export function FullTestPage() {
     setDeviceName('');
     setTesterNotes('');
     setSavedFlag(false);
+    setConfirmReset(false);
     setStep(0);
   };
 
@@ -262,7 +281,8 @@ export function FullTestPage() {
         <button
           type="button"
           data-testid={`${testIdPrefix}-passed`}
-          onClick={() => onChange('passed')}
+          aria-pressed={value === 'passed'}
+          onClick={() => onChange(value === 'passed' ? 'not_tested' : 'passed')}
           className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
             value === 'passed'
               ? 'border-emerald-500 bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
@@ -274,7 +294,8 @@ export function FullTestPage() {
         <button
           type="button"
           data-testid={`${testIdPrefix}-warning`}
-          onClick={() => onChange('warning')}
+          aria-pressed={value === 'warning'}
+          onClick={() => onChange(value === 'warning' ? 'not_tested' : 'warning')}
           className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
             value === 'warning'
               ? 'border-amber-500 bg-amber-500/20 text-amber-700 dark:text-amber-300'
@@ -295,7 +316,7 @@ export function FullTestPage() {
         <section className="no-print rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--gc-accent)]">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--gc-accent-text)]">
                 <ClipboardCheck className="h-4 w-4" />
                 <span>4-Step Diagnostic Suite</span>
               </div>
@@ -308,7 +329,9 @@ export function FullTestPage() {
               className="inline-flex items-center gap-1.5 self-start rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-500/20 dark:text-rose-300"
             >
               <RotateCcw className="h-3.5 w-3.5" />
-              {t.common.reset}
+              {confirmReset
+                ? (locale === 'vi' ? 'Bấm lại để xác nhận' : 'Click again to reset')
+                : t.common.reset}
             </button>
           </div>
 
@@ -321,7 +344,7 @@ export function FullTestPage() {
                 data-testid={`fulltest-step-${idx}`}
                 className={`rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition ${
                   step === idx
-                    ? 'border-[var(--gc-accent)] bg-[var(--gc-accent-soft)] text-[var(--gc-accent)]'
+                    ? 'border-[var(--gc-accent)] bg-[var(--gc-accent-soft)] text-[var(--gc-accent-text)]'
                     : idx < step
                       ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                       : 'border-[var(--gc-border)] bg-[var(--gc-bg)] text-[var(--gc-muted)] hover:border-[var(--gc-accent)]'
@@ -422,11 +445,23 @@ export function FullTestPage() {
 
             <DisclaimerBanner message={t.keyboard.imeWarning} variant="info" />
 
-            <div className="flex flex-wrap gap-4 font-mono text-xs">
-              <span>Tested: <strong>{kbEngine.testedCodes.length}</strong></span>
-              <span>Presses: <strong>{kbEngine.totalPresses}</strong></span>
-              <span>Peak Rollover: <strong>{kbEngine.peakRollover}KRO</strong></span>
-              <span>Chatter: <strong>{kbEngine.totalChatterWarnings}</strong></span>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap gap-4 font-mono text-xs">
+                <span>Tested: <strong>{kbEngine.testedCodes.length}</strong></span>
+                <span>Presses: <strong>{kbEngine.totalPresses}</strong></span>
+                <span>Peak Rollover: <strong>{kbEngine.peakRollover}KRO</strong></span>
+                <span>Chatter: <strong>{kbEngine.totalChatterWarnings}</strong></span>
+              </div>
+
+              <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[var(--gc-muted)]">
+                <input
+                  type="checkbox"
+                  checked={kbPreventDefaults}
+                  onChange={(e) => setKbPreventDefaults(e.target.checked)}
+                  className="h-3.5 w-3.5 accent-[var(--gc-accent)]"
+                />
+                <span>{t.keyboard.captureToggle}</span>
+              </label>
             </div>
 
             <VirtualKeyboard
@@ -481,7 +516,7 @@ export function FullTestPage() {
                 onPointerMove={(e) => mouseEngine.handlePointerMove(e.clientX, e.clientY, e.movementX, e.movementY)}
                 className="flex min-h-60 cursor-crosshair select-none flex-col items-center justify-center rounded-xl border-2 border-dashed border-[color-mix(in_srgb,var(--gc-accent)_45%,transparent)] bg-[var(--gc-accent-soft)] p-6 text-center transition hover:border-[var(--gc-accent)] md:col-span-2"
               >
-                <p className="text-sm font-semibold text-[var(--gc-accent)]">
+                <p className="text-sm font-semibold text-[var(--gc-accent-text)]">
                   {locale === 'vi' ? 'Vùng kiểm tra chuột tổng hợp' : 'Unified Mouse Test Pad'}
                 </p>
                 <div className="mt-4 grid grid-cols-2 gap-4 font-mono text-xs sm:grid-cols-4">
@@ -500,12 +535,12 @@ export function FullTestPage() {
           <section className="space-y-6 rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-6 print-card" data-testid="fulltest-report">
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--gc-border)] pb-4">
               <div>
-                <p className="font-mono text-xs uppercase tracking-widest text-[var(--gc-accent)]">
+                <p className="font-mono text-xs uppercase tracking-widest text-[var(--gc-accent-text)]">
                   GearCheck Diagnostic Report
                 </p>
                 <h2 className="mt-1 text-2xl font-bold">{deviceName.trim() || 'PC / Laptop Hardware Check'}</h2>
                 <p className="mt-1 font-mono text-xs text-[var(--gc-muted)]">
-                  {t.fullTest.reportGeneratedAt}: {new Date().toLocaleString()}
+                  {t.fullTest.reportGeneratedAt}: {reportGeneratedAt}
                 </p>
               </div>
 
@@ -562,9 +597,9 @@ export function FullTestPage() {
             {/* Module Sections */}
             <div className="grid gap-4 lg:grid-cols-3">
               {[
-                { title: 'Display', overall: displayOverall, items: displayItems },
-                { title: 'Keyboard', overall: keyboardOverall, items: keyboardItems },
-                { title: 'Mouse', overall: mouseOverall, items: mouseItems },
+                { title: locale === 'vi' ? 'Màn hình (Display)' : 'Display', overall: displayOverall, items: displayItems },
+                { title: locale === 'vi' ? 'Bàn phím (Keyboard)' : 'Keyboard', overall: keyboardOverall, items: keyboardItems },
+                { title: locale === 'vi' ? 'Chuột (Mouse)' : 'Mouse', overall: mouseOverall, items: mouseItems },
               ].map((sec) => (
                 <div key={sec.title} className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-bg)] p-4 print-card">
                   <div className="flex items-center justify-between border-b border-[var(--gc-border)] pb-2.5">

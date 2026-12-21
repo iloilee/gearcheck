@@ -9,7 +9,7 @@ interface SeoHeadProps {
 
 export function SeoHead({ title, description, path = '/', rawTitle = false }: SeoHeadProps) {
   useEffect(() => {
-    document.title = rawTitle ? title : `${title} | GearCheck`;
+    document.title = rawTitle ? title : `GearCheck | ${title}`;
 
     let metaDesc = document.querySelector('meta[name="description"]');
     if (!metaDesc) {

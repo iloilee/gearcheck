@@ -26,6 +26,9 @@ export function DisplayStageEngine({ patterns, isOpen, initialIndex = 0, onClose
     if (isOpen) {
       setIndex(initialIndex);
       setHudVisible(true);
+      window.setTimeout(() => {
+        stageRef.current?.focus();
+      }, 0);
     }
   }, [isOpen, initialIndex]);
 
@@ -113,19 +116,30 @@ export function DisplayStageEngine({ patterns, isOpen, initialIndex = 0, onClose
   return (
     <div
       ref={stageRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={current.label}
+      tabIndex={-1}
       data-testid="display-stage"
       onMouseMove={scheduleHudHide}
       onClick={() => {
+        if (!hudVisible) {
+          scheduleHudHide();
+          return;
+        }
         if (patterns.length > 1) goNext();
       }}
-      className="fixed inset-0 z-50 select-none overflow-hidden bg-black"
+      className="fixed inset-0 z-50 select-none overflow-hidden bg-black outline-none"
     >
+      <div className="sr-only" aria-live="polite">
+        {current.label}
+      </div>
       {current.render()}
 
       <div
         onClick={(e) => e.stopPropagation()}
         className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 flex-wrap items-center gap-2 rounded-2xl border border-[#25334d] bg-[#090d16]/90 px-3.5 py-2 text-xs text-[#f1f5f9] shadow-2xl backdrop-blur transition-opacity duration-200 ${
-          hudVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
+          hudVisible ? 'opacity-100' : 'pointer-events-none invisible opacity-0'
         }`}
       >
         {patterns.length > 1 && (
@@ -203,6 +217,7 @@ export function DisplayStageEngine({ patterns, isOpen, initialIndex = 0, onClose
           <button
             type="button"
             onClick={() => setHudVisible(false)}
+            aria-label={t.display.hideHud}
             title={t.display.hideHud}
             className="rounded-lg border border-[#25334d] p-1.5 hover:border-[#60a5fa] hover:text-[#60a5fa]"
           >
@@ -229,7 +244,7 @@ export function DisplayStageEngine({ patterns, isOpen, initialIndex = 0, onClose
             setHudVisible(true);
           }}
           aria-label={t.display.showHud}
-          className="fixed bottom-3 right-3 z-50 rounded-full border border-[#25334d] bg-[#090d16]/75 p-2 text-[#94a3b8] opacity-30 transition hover:opacity-100"
+          className="fixed bottom-3 right-3 z-50 rounded-full border border-[#25334d] bg-[#090d16]/85 p-2.5 text-[#f1f5f9] opacity-75 transition hover:opacity-100"
         >
           <Eye className="h-4 w-4" />
         </button>

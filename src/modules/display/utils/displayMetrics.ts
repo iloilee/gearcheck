@@ -73,7 +73,10 @@ export function computeAspectRatio(width: number, height: number): string {
   const h = Math.round(height / divisor);
   // Normalize common 16:10 / 21:9 near-matches cleanly when exact ratio is 8:5 etc.
   if (w === 8 && h === 5) return '16:10 (8:5)';
-  return `${w}:${h}`;
+  if (w <= 50 && h <= 50) return `${w}:${h}`;
+  return width < height
+    ? `~9:${Number(((height / width) * 9).toFixed(1))}`
+    : `~${Number(((width / height) * 9).toFixed(1))}:9`;
 }
 
 export function estimateRefreshRate(timestamps: number[]): RefreshRateEstimate {

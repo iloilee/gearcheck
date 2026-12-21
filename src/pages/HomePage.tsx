@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -15,7 +16,13 @@ import { getScreenInfo } from '../modules/display/utils/displayMetrics';
 
 export function HomePage() {
   const { t, locale } = useLanguage();
-  const screenInfo = getScreenInfo();
+  const [screenInfo, setScreenInfo] = useState(() => getScreenInfo());
+
+  useEffect(() => {
+    const onResize = () => setScreenInfo(getScreenInfo());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const modules = [
     {
@@ -137,8 +144,8 @@ export function HomePage() {
                 {locale === 'vi' ? 'Thông số trình duyệt hiện tại' : 'Live Session Environment'}
               </span>
               <span
-                className="inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-bold"
-                style={{ backgroundColor: 'var(--gc-accent-soft)', color: 'var(--gc-accent)' }}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[10px] font-bold"
+                style={{ backgroundColor: 'var(--gc-accent-soft)', color: 'var(--gc-accent-text)' }}
               >
                 <ShieldCheck className="h-3 w-3" />
                 Local Only
@@ -164,7 +171,7 @@ export function HomePage() {
               </div>
               <div className="flex items-center justify-between py-2.5" style={{ borderColor: 'var(--gc-border)' }}>
                 <dt style={{ color: 'var(--gc-muted)' }}>{locale === 'vi' ? 'Dữ liệu gửi đi' : 'Outbound Telemetry'}</dt>
-                <dd className="font-semibold" style={{ color: 'var(--gc-accent)' }}>0 bytes</dd>
+                <dd className="font-semibold" style={{ color: 'var(--gc-accent-text)' }}>0 bytes</dd>
               </div>
             </dl>
           </div>
@@ -230,8 +237,8 @@ export function HomePage() {
 
                 <Link
                   to={to}
-                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold transition hover:underline after:absolute after:inset-0 after:rounded-2xl after:content-['']"
-                  style={{ color: 'var(--gc-accent)' }}
+                  className="mt-5 inline-flex items-center gap-1.5 py-1 text-xs font-bold transition hover:underline after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+                  style={{ color: 'var(--gc-accent-text)' }}
                 >
                   {t.common.startTest}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />

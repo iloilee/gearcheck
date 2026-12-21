@@ -29,7 +29,7 @@ export function PrivacyPage() {
       <SeoHead title={t.pages.privacyTitle} description={t.pages.privacyTitle} path="/privacy" />
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
         <section className="rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-6 sm:p-8">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--gc-accent)]">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--gc-accent-text)]">
             <ShieldCheck className="h-4 w-4" />
             <span>ZERO TELEMETRY · CLIENT-SIDE ONLY</span>
           </div>
