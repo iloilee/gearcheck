@@ -14,6 +14,7 @@ export interface KeyHistoryItem {
 export interface UseKeyboardEngineOptions {
   enabled?: boolean;
   preventDefaults?: boolean;
+  preventTab?: boolean;
   soundEnabled?: boolean;
   chatterThresholdMs?: number;
   stuckThresholdMs?: number;
@@ -47,8 +48,9 @@ export function useKeyboardEngine(options: UseKeyboardEngineOptions = {}) {
   const {
     enabled = true,
     preventDefaults = true,
+    preventTab = false,
     soundEnabled = false,
-    chatterThresholdMs = 80,
+    chatterThresholdMs = 50,
     stuckThresholdMs = 4000,
   } = options;
 
@@ -64,7 +66,7 @@ export function useKeyboardEngine(options: UseKeyboardEngineOptions = {}) {
   const [history, setHistory] = useState<KeyHistoryItem[]>([]);
 
   const activeMapRef = useRef<Map<string, number>>(new Map());
-  const lastKeyDownPerCodeRef = useRef<Map<string, number>>(new Map());
+  const lastKeyUpPerCodeRef = useRef<Map<string, number>>(new Map());
   const lastAnyKeyDownRef = useRef<number | undefined>(undefined);
 
   const syncActiveList = useCallback(() => {
@@ -82,7 +84,7 @@ export function useKeyboardEngine(options: UseKeyboardEngineOptions = {}) {
 
   const reset = useCallback(() => {
     activeMapRef.current.clear();
-    lastKeyDownPerCodeRef.current.clear();
+    lastKeyUpPerCodeRef.current.clear();
     lastAnyKeyDownRef.current = undefined;
     setActiveCodes([]);
     setTestedCodes([]);
@@ -110,11 +112,14 @@ export function useKeyboardEngine(options: UseKeyboardEngineOptions = {}) {
 
       if (preventDefaults) {
         if (
-          e.code === 'Tab' ||
+          /^F\d{1,2}$/.test(e.code) ||
           e.code === 'Space' ||
           e.code.startsWith('Arrow') ||
+          e.code === 'AltLeft' ||
+          e.code === 'AltRight' ||
           e.code === 'ContextMenu' ||
-          /^F\d{1,2}$/.test(e.code)
+          e.code === 'Backspace' ||
+          (preventTab && e.code === 'Tab')
         ) {
           e.preventDefault();
         }
@@ -123,15 +128,19 @@ export function useKeyboardEngine(options: UseKeyboardEngineOptions = {}) {
       const code = e.code || e.key;
       if (!code || e.repeat) return;
 
+      const isImeComposing = e.isComposing || e.key === 'Process' || e.keyCode === 229;
+
       const now = performance.now();
       activeMapRef.current.set(code, now);
       syncActiveList();
 
       if (soundEnabled) playClickSound();
 
-      const prevForCode = lastKeyDownPerCodeRef.current.get(code);
-      const chatterCheck = detectDoublePress(prevForCode, now, chatterThresholdMs);
-      lastKeyDownPerCodeRef.current.set(code, now);
+      // Measure true switch contact bounce from previous keyup -> current keydown
+      const prevUpForCode = lastKeyUpPerCodeRef.current.get(code);
+      const chatterCheck = isImeComposing
+        ? { isDoublePress: false, intervalMs: null }
+        : detectDoublePress(prevUpForCode, now, chatterThresholdMs);
 
       const interEventMs =
         lastAnyKeyDownRef.current !== undefined ? Number((now - lastAnyKeyDownRef.current).toFixed(1)) : null;
@@ -161,6 +170,13 @@ export function useKeyboardEngine(options: UseKeyboardEngineOptions = {}) {
         },
         ...prev.slice(0, 29),
       ]);
+
+      // OS Meta key often steals focus before keyup fires
+      if (code === 'MetaLeft' || code === 'MetaRight') {
+        window.setTimeout(() => {
+          if (!document.hasFocus()) clearHeldKeys();
+        }, 120);
+      }
     };
 
     const onKeyUp = (e: KeyboardEvent) => {
@@ -168,13 +184,14 @@ export function useKeyboardEngine(options: UseKeyboardEngineOptions = {}) {
       const code = e.code || e.key;
       if (!code) return;
 
+      const now = performance.now();
       activeMapRef.current.delete(code);
+      lastKeyUpPerCodeRef.current.set(code, now);
       syncActiveList();
 
       setTestedCodes((prev) => (prev.includes(code) ? prev : [...prev, code]));
       setStuckCodes((prev) => prev.filter((c) => c !== code));
 
-      const now = performance.now();
       setHistory((prev) => [
         {
           id: `${now}-${code}-up-${Math.random().toString(36).slice(2, 6)}`,
@@ -204,7 +221,7 @@ export function useKeyboardEngine(options: UseKeyboardEngineOptions = {}) {
       window.removeEventListener('blur', clearHeldKeys);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [enabled, preventDefaults, soundEnabled, chatterThresholdMs, syncActiveList, clearHeldKeys]);
+  }, [enabled, preventDefaults, preventTab, soundEnabled, chatterThresholdMs, syncActiveList, clearHeldKeys]);
 
   // Monitor stuck keys periodically while keys are held down
   useEffect(() => {

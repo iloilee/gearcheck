@@ -18,6 +18,7 @@ interface VirtualKeyboardProps {
   testedCodes: string[];
   stuckCodes: string[];
   chatterWarnings: Record<string, number>;
+  chatterThresholdMs?: number;
   groupFilter?: KeyGroupFilter;
 }
 
@@ -28,6 +29,7 @@ export function VirtualKeyboard({
   testedCodes,
   stuckCodes,
   chatterWarnings,
+  chatterThresholdMs = 50,
   groupFilter = 'all',
 }: VirtualKeyboardProps) {
   const { locale, t } = useLanguage();
@@ -43,13 +45,17 @@ export function VirtualKeyboard({
     const isActive = activeSet.has(keyDef.code);
     const isTested = testedSet.has(keyDef.code);
     const isStuck = stuckSet.has(keyDef.code);
-    const hasChatter = (chatterWarnings[keyDef.code] ?? 0) > 0;
+    const chatterCount = chatterWarnings[keyDef.code] ?? 0;
+    const hasChatter = chatterCount > 0;
     const highlighted = isCodeInGroup(keyDef.code, groupFilter);
 
     let stateStyle =
       'border-[var(--gc-border)] bg-[var(--gc-surface-2)] text-[var(--gc-text)]';
 
-    if (isStuck || hasChatter) {
+    if (isStuck) {
+      stateStyle =
+        'border-rose-500 bg-rose-500/20 text-rose-800 dark:border-rose-400 dark:bg-rose-500/25 dark:text-rose-200 ring-1 ring-rose-400/50';
+    } else if (hasChatter) {
       stateStyle =
         'border-amber-500 bg-amber-500/20 text-amber-800 dark:border-amber-400 dark:bg-amber-500/25 dark:text-amber-200 ring-1 ring-amber-400/50';
     } else if (isActive) {
@@ -59,6 +65,12 @@ export function VirtualKeyboard({
       stateStyle =
         'border-emerald-500/50 bg-emerald-500/15 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/20 dark:text-emerald-200';
     }
+
+    const tooltip = isStuck
+      ? `${keyDef.code} · ${locale === 'vi' ? 'Đang giữ lâu (>4s)' : 'Held >4s'}`
+      : hasChatter
+        ? `${keyDef.code} · ${chatterCount}x Double-Press (<${chatterThresholdMs}ms)`
+        : keyDef.code;
 
     const dimClass = !highlighted && groupFilter !== 'all' ? 'opacity-25' : 'opacity-100';
     const flexGrow = keyDef.width ?? 1;
@@ -72,7 +84,7 @@ export function VirtualKeyboard({
           flexBasis: 0,
           marginLeft: keyDef.spacer ? `${keyDef.spacer * 1.4}rem` : undefined,
         }}
-        title={keyDef.code}
+        title={tooltip}
         className={`flex h-9 sm:h-10 min-w-[28px] select-none items-center justify-center rounded-md border px-0.5 sm:px-1 text-[10px] sm:text-[11px] font-mono transition-all duration-75 ${stateStyle} ${dimClass}`}
       >
         <span className="truncate">{getKeyDisplayLabel(keyDef, osMode)}</span>
@@ -144,6 +156,10 @@ export function VirtualKeyboard({
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded border border-amber-500 bg-amber-500/25" />
           {t.keyboard.legendWarning}
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="h-3 w-3 rounded border border-rose-500 bg-rose-500/25" />
+          {t.keyboard.legendStuck}
         </span>
       </div>
     </div>

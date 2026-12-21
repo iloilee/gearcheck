@@ -29,7 +29,7 @@ export function FullTestPage() {
 
   const [step, setStep] = useState(0); // 0: Display, 1: Keyboard, 2: Mouse, 3: Report
   const [stageOpen, setStageOpen] = useState(false);
-  const [kbPreventDefaults, setKbPreventDefaults] = useState(false);
+  const [kbPreventDefaults, setKbPreventDefaults] = useState(true);
   const [confirmReset, setConfirmReset] = useState(false);
   const [reportGeneratedAt, setReportGeneratedAt] = useState(() => new Date().toLocaleString());
 
@@ -47,7 +47,12 @@ export function FullTestPage() {
   const [testerNotes, setTesterNotes] = useState('');
   const [savedFlag, setSavedFlag] = useState(false);
 
-  const kbEngine = useKeyboardEngine({ enabled: step === 1, preventDefaults: kbPreventDefaults });
+  const kbEngine = useKeyboardEngine({
+    enabled: step === 1,
+    preventDefaults: kbPreventDefaults,
+    preventTab: false,
+    chatterThresholdMs: 50,
+  });
   const mouseEngine = useMouseEngine(80);
 
   useEffect(() => {

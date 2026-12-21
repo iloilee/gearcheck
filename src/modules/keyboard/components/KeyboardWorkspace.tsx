@@ -15,14 +15,16 @@ export function KeyboardWorkspace({ mode = 'hub' }: KeyboardWorkspaceProps) {
   const { locale, t } = useLanguage();
   const [layout, setLayout] = useState<KeyboardLayoutId>('ansi-full');
   const [osMode, setOsMode] = useState<OsLegendMode>('windows');
-  const [preventDefaults, setPreventDefaults] = useState(false);
+  const [preventDefaults, setPreventDefaults] = useState(true);
+  const [preventTab, setPreventTab] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const [chatterThreshold, setChatterThreshold] = useState(80);
+  const [chatterThreshold, setChatterThreshold] = useState(50);
   const [groupFilter, setGroupFilter] = useState<KeyGroupFilter>('all');
 
   const engine = useKeyboardEngine({
     enabled: true,
     preventDefaults,
+    preventTab,
     soundEnabled,
     chatterThresholdMs: chatterThreshold,
   });
@@ -84,6 +86,18 @@ export function KeyboardWorkspace({ mode = 'hub' }: KeyboardWorkspaceProps) {
             />
             <span>{t.keyboard.captureToggle}</span>
           </label>
+
+          {preventDefaults && (
+            <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-[var(--gc-muted)]">
+              <input
+                type="checkbox"
+                checked={preventTab}
+                onChange={(e) => setPreventTab(e.target.checked)}
+                className="h-3.5 w-3.5 accent-[var(--gc-accent)]"
+              />
+              <span>{t.keyboard.captureTabToggle}</span>
+            </label>
+          )}
         </div>
 
         <div className="flex items-center gap-2">
@@ -210,6 +224,7 @@ export function KeyboardWorkspace({ mode = 'hub' }: KeyboardWorkspaceProps) {
         testedCodes={engine.testedCodes}
         stuckCodes={engine.stuckCodes}
         chatterWarnings={engine.chatterWarnings}
+        chatterThresholdMs={chatterThreshold}
         groupFilter={groupFilter}
       />
 
