@@ -22,7 +22,7 @@ export function DisclaimerBanner({ title, message, variant = 'warning' }: Discla
       <div className="flex items-start gap-2.5">
         <AlertTriangle
           className={`mt-0.5 h-4 w-4 shrink-0 ${
-            isWarn ? 'text-amber-600 dark:text-amber-400' : 'text-[var(--gc-accent)]'
+            isWarn ? 'text-amber-600 dark:text-amber-400' : 'text-[var(--gc-accent-text)]'
           }`}
         />
         <div>

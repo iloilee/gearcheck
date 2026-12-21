@@ -57,7 +57,7 @@ export function ResolutionInfoPanel() {
           className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-4"
         >
           <p className="text-xs text-[var(--gc-muted)]">{c.label}</p>
-          <p className="mt-1.5 font-mono text-xl font-bold tabular-nums text-[var(--gc-accent)]">
+          <p className="mt-1.5 font-mono text-xl font-bold tabular-nums text-[var(--gc-accent-text)]">
             {c.value}
           </p>
         </div>
@@ -105,7 +105,7 @@ export function RefreshRateEstimatorPanel() {
           <p className="text-xs font-mono uppercase tracking-wider text-[var(--gc-muted)]">
             requestAnimationFrame (Browser Estimator)
           </p>
-          <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[var(--gc-accent)]" data-testid="refresh-hz-value">
+          <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[var(--gc-accent-text)]" data-testid="refresh-hz-value">
             {estimate.hz > 0 ? `${estimate.hz} Hz` : '-- Hz'}
           </p>
         </div>
@@ -159,13 +159,19 @@ export function MotionPursuitPanel() {
   const boxRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const { isFullscreen, toggleFullscreen } = useFullscreen(boxRef);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : false
+  );
+  const elapsedRef = useRef(0);
+  const lastFrameRef = useRef<number | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     let rafId = 0;
-    const start = performance.now();
+    lastFrameRef.current = performance.now();
 
     const lanes = [
       { speed: 240, color: '#22d3ee', label: '240 px/s' },
@@ -185,10 +191,15 @@ export function MotionPursuitPanel() {
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
+      if (!paused && lastFrameRef.current !== null) {
+        elapsedRef.current += (now - lastFrameRef.current) / 1000;
+      }
+      lastFrameRef.current = now;
+
       ctx.fillStyle = '#090d16';
       ctx.fillRect(0, 0, w, h);
 
-      const elapsedSec = paused ? 0 : (now - start) / 1000;
+      const elapsedSec = elapsedRef.current;
       const laneH = h / lanes.length;
 
       lanes.forEach((lane, i) => {

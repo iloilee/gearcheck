@@ -89,7 +89,7 @@ export const KEYBOARD_TEST_CATALOG: KeyboardTestMeta[] = [
       ],
       en: [
         'Disable third-party IMEs (Unikey/EVKey) or switch to English mode first.',
-        'Press each key: cyan indicates holding, emerald indicates released cleanly.',
+        'Press each key: blue indicates holding, emerald indicates released cleanly.',
         'Watch the live key counter and event history log below the virtual keyboard.',
       ],
     },

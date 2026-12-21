@@ -12,7 +12,7 @@ export function StatusBadge({ status }: { status: TestStatus }) {
   };
 
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium ${styles[status]}`}>
+    <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium ${styles[status]}`}>
       <span
         className={`h-1.5 w-1.5 rounded-full ${
           status === 'passed'
@@ -33,9 +33,9 @@ export function SourceBadge({ source }: { source: MeasurementSource }) {
   const { t } = useLanguage();
   return (
     <span
-      className={`inline-flex items-center rounded border px-2 py-0.5 text-[11px] font-medium ${
+      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded border px-2 py-0.5 text-[11px] font-medium ${
         source === 'automated'
-          ? 'border-[color-mix(in_srgb,var(--gc-accent)_35%,transparent)] bg-[var(--gc-accent-soft)] text-[var(--gc-accent)]'
+          ? 'border-[color-mix(in_srgb,var(--gc-accent)_35%,transparent)] bg-[var(--gc-accent-soft)] text-[var(--gc-accent-text)]'
           : 'border-indigo-400/35 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300'
       }`}
     >

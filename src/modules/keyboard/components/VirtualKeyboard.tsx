@@ -30,7 +30,7 @@ export function VirtualKeyboard({
   chatterWarnings,
   groupFilter = 'all',
 }: VirtualKeyboardProps) {
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const mainRows = getMainBlockRows(layout);
   const showNav = layout === 'ansi-full' || layout === 'ansi-tkl' || layout === 'iso-full';
   const showNumpad = layout === 'ansi-full' || layout === 'iso-full';
@@ -73,7 +73,7 @@ export function VirtualKeyboard({
           marginLeft: keyDef.spacer ? `${keyDef.spacer * 1.4}rem` : undefined,
         }}
         title={keyDef.code}
-        className={`flex h-9 sm:h-10 min-w-[24px] select-none items-center justify-center rounded-md border px-1 text-[10px] sm:text-[11px] font-mono transition-all duration-75 ${stateStyle} ${dimClass}`}
+        className={`flex h-9 sm:h-10 min-w-[28px] select-none items-center justify-center rounded-md border px-0.5 sm:px-1 text-[10px] sm:text-[11px] font-mono transition-all duration-75 ${stateStyle} ${dimClass}`}
       >
         <span className="truncate">{getKeyDisplayLabel(keyDef, osMode)}</span>
       </div>
@@ -82,6 +82,11 @@ export function VirtualKeyboard({
 
   return (
     <div className="space-y-3">
+      <p className="text-[11px] text-[var(--gc-muted)] md:hidden">
+        {locale === 'vi'
+          ? '← Vuốt ngang để xem toàn bộ bàn phím →'
+          : '← Swipe horizontally to view full keyboard →'}
+      </p>
       <div className="overflow-x-auto rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-3 shadow-sm sm:p-4">
         <div className="flex min-w-[680px] gap-3">
           {/* Main block */}

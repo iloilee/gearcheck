@@ -28,7 +28,7 @@ export function DisplayHubPage() {
         <section className="rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-6">
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div>
-              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--gc-accent)]">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--gc-accent-text)]">
                 <Monitor className="h-4 w-4" />
                 <span>Display Diagnostics · 14 Routes</span>
               </div>
@@ -72,16 +72,13 @@ export function DisplayHubPage() {
                     className="gc-card-interactive group rounded-xl p-5 hover:-translate-y-0.5"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-bold transition-colors group-hover:text-[var(--gc-accent)]">
+                      <h3 className="text-sm font-bold transition-colors group-hover:text-[var(--gc-accent-text)]">
                         {item.title[locale]}
                       </h3>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-[var(--gc-muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--gc-accent)]" />
+                      <ArrowRight className="h-4 w-4 shrink-0 text-[var(--gc-muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--gc-accent-text)]" />
                     </div>
                     <p className="mt-1.5 text-xs text-[var(--gc-muted)]">
                       {item.description[locale]}
-                    </p>
-                    <p className="mt-3 font-mono text-[11px] text-[var(--gc-muted)] opacity-75">
-                      /display/{item.slug}
                     </p>
                   </Link>
                 ))}

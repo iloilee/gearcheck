@@ -11,7 +11,7 @@ export function InstructionCard({ title, steps }: InstructionCardProps) {
 
   return (
     <div className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-4">
-      <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--gc-accent)]">
+      <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-[var(--gc-accent-text)]">
         <Info className="h-4 w-4 shrink-0" />
         <span>{title ?? t.common.instructions}</span>
       </div>
