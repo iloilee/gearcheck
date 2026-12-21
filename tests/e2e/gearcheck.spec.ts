@@ -71,6 +71,15 @@ test.describe('GearCheck E2E & Zero-Telemetry Suite', () => {
     await expect(page.getByTestId('kb-tested-count')).toHaveText('0');
     await expect(page.getByTestId('kb-total-presses')).toHaveText('0');
 
+    // F1-F12 are captured without reloading or navigating away
+    await page.keyboard.press('F1');
+    await page.keyboard.press('F3');
+    await page.keyboard.press('F5');
+    await page.keyboard.press('F12');
+    await expect(page).toHaveURL(/\/keyboard\/key-test$/);
+    await expect(page.getByTestId('kb-tested-count')).toHaveText('4');
+    await expect(page.getByTestId('kb-last-code')).toHaveText('F12');
+
     expect(externalRequests).toEqual([]);
   });
 

@@ -108,7 +108,8 @@ export const vi = {
     hubTitle: 'Trung tâm kiểm tra Bàn phím',
     hubDesc: 'Kiểm tra bàn phím laptop, bàn phím cơ và bàn phím rời với cơ chế chống kẹt trạng thái khi chuyển tab.',
     imeWarning: 'Khuyến nghị: Hãy tắt bộ gõ tiếng Việt (Unikey, EVKey, Gõ Tiếng Việt) hoặc chuyển sang chế độ EN trước khi test để tránh nuốt phím hoặc kẹt dấu.',
-    captureToggle: 'Chặn phím tắt trình duyệt trong vùng test (Tab, Space, F1–F12)',
+    captureToggle: 'Khóa phím tắt trình duyệt (F1–F12, Space, Alt, Mũi tên)',
+    captureTabToggle: 'Khóa cả phím Tab',
     soundToggle: 'Âm thanh phản hồi',
     layoutLabel: 'Bố cục (Layout)',
     osLabel: 'Nhãn hệ điều hành',
@@ -120,7 +121,8 @@ export const vi = {
     legendUntested: 'Chưa bấm',
     legendActive: 'Đang giữ',
     legendTested: 'Đã nhả (OK)',
-    legendWarning: 'Cảnh báo chatter/kẹt',
+    legendWarning: 'Nghi ngờ Double-Press',
+    legendStuck: 'Giữ lâu / Kẹt (>4s)',
     fnDisclaimer:
       'Phím Fn được xử lý trực tiếp ở firmware bàn phím và thường không phát sự kiện KeyboardEvent tới trình duyệt. Hãy thử giữ Fn + phím chức năng (Âm lượng / Độ sáng) để kiểm tra gián tiếp.',
     ghostingDisclaimer:

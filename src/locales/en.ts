@@ -110,7 +110,8 @@ export const en: TranslationDict = {
     hubTitle: 'Keyboard Test Hub',
     hubDesc: 'Test laptop, mechanical, and external keyboards with automatic blur cleanup to avoid false stuck states.',
     imeWarning: 'Tip: Disable third-party IMEs (Unikey, EVKey) or switch to English input before testing to prevent swallowed or synthetic key events.',
-    captureToggle: 'Prevent browser shortcuts inside test area (Tab, Space, F1–F12)',
+    captureToggle: 'Lock browser shortcuts (F1–F12, Space, Alt, Arrows)',
+    captureTabToggle: 'Also lock Tab',
     soundToggle: 'Key click sound',
     layoutLabel: 'Layout',
     osLabel: 'OS Labels',
@@ -122,7 +123,8 @@ export const en: TranslationDict = {
     legendUntested: 'Untested',
     legendActive: 'Holding',
     legendTested: 'Released (OK)',
-    legendWarning: 'Chatter/Stuck Alert',
+    legendWarning: 'Double-Press Alert',
+    legendStuck: 'Long-Held / Stuck (>4s)',
     fnDisclaimer:
       'The Fn key is handled directly in keyboard firmware and typically does not emit standard KeyboardEvents. Test Fn indirectly via combinations like Fn + Volume or Brightness.',
     ghostingDisclaimer:
