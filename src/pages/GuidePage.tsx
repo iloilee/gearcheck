@@ -8,7 +8,6 @@ export function GuidePage() {
   const sections = [
     {
       icon: Monitor,
-      color: 'text-cyan-500',
       title: locale === 'vi' ? '1. Quy trình kiểm tra Màn hình chuẩn' : '1. Standard Display Inspection Workflow',
       items:
         locale === 'vi'
@@ -27,7 +26,6 @@ export function GuidePage() {
     },
     {
       icon: Keyboard,
-      color: 'text-indigo-500',
       title: locale === 'vi' ? '2. Lưu ý khi kiểm tra Bàn phím' : '2. Keyboard Testing Guidelines',
       items:
         locale === 'vi'
@@ -46,7 +44,6 @@ export function GuidePage() {
     },
     {
       icon: Mouse,
-      color: 'text-emerald-500',
       title: locale === 'vi' ? '3. Phân biệt lỗi Chuột thực tế' : '3. Diagnosing Mouse Hardware Faults',
       items:
         locale === 'vi'
@@ -69,25 +66,27 @@ export function GuidePage() {
     <>
       <SeoHead title={t.pages.guideTitle} description={t.pages.guideTitle} path="/guide" />
       <div className="mx-auto max-w-5xl space-y-6 px-4 py-10 sm:px-6">
-        <div className="rounded-2xl border border-slate-200 bg-white/90 p-6 dark:border-zinc-800 dark:bg-zinc-900/70">
+        <div className="rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-6">
           <h1 className="text-3xl font-bold tracking-tight">{t.pages.guideTitle}</h1>
-          <p className="mt-2 text-sm text-slate-600 dark:text-zinc-400">
+          <p className="mt-2 text-sm text-[var(--gc-muted)]">
             {locale === 'vi'
               ? 'Hướng dẫn thao tác đúng và diễn giải kết quả chuẩn xác cho người dùng, kỹ thuật viên và phòng net.'
               : 'Best-practice procedures and accurate interpretation guidelines for users, technicians, and PC cafes.'}
           </p>
         </div>
 
-        {sections.map(({ icon: Icon, color, title, items }) => (
+        {sections.map(({ icon: Icon, title, items }) => (
           <section
             key={title}
-            className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/60"
+            className="rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-6"
           >
-            <div className="flex items-center gap-2.5">
-              <Icon className={`h-5 w-5 ${color}`} />
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[color-mix(in_srgb,var(--gc-accent)_35%,transparent)] bg-[var(--gc-accent-soft)] text-[var(--gc-accent)]">
+                <Icon className="h-4.5 w-4.5" />
+              </span>
               <h2 className="text-lg font-bold">{title}</h2>
             </div>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-slate-700 dark:text-zinc-300">
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-[var(--gc-muted)]">
               {items.map((item) => (
                 <li key={item}>{item}</li>
               ))}

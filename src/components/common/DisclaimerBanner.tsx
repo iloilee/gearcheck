@@ -16,13 +16,13 @@ export function DisclaimerBanner({ title, message, variant = 'warning' }: Discla
       className={`rounded-xl border p-3.5 text-sm ${
         isWarn
           ? 'border-amber-500/30 bg-amber-50 text-amber-900 dark:bg-amber-500/10 dark:text-amber-200'
-          : 'border-cyan-500/30 bg-cyan-50 text-cyan-900 dark:bg-cyan-500/10 dark:text-cyan-200'
+          : 'border-[color-mix(in_srgb,var(--gc-accent)_35%,transparent)] bg-[var(--gc-accent-soft)] text-[var(--gc-text)]'
       }`}
     >
       <div className="flex items-start gap-2.5">
         <AlertTriangle
           className={`mt-0.5 h-4 w-4 shrink-0 ${
-            isWarn ? 'text-amber-600 dark:text-amber-400' : 'text-cyan-600 dark:text-cyan-400'
+            isWarn ? 'text-amber-600 dark:text-amber-400' : 'text-[var(--gc-accent)]'
           }`}
         />
         <div>

@@ -28,13 +28,13 @@ export function PrivacyPage() {
     <>
       <SeoHead title={t.pages.privacyTitle} description={t.pages.privacyTitle} path="/privacy" />
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
-        <section className="rounded-2xl border border-slate-200 bg-white/90 p-6 dark:border-zinc-800 dark:bg-zinc-900/70 sm:p-8">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-emerald-600 dark:text-emerald-400">
+        <section className="rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-6 sm:p-8">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--gc-accent)]">
             <ShieldCheck className="h-4 w-4" />
             <span>ZERO TELEMETRY · CLIENT-SIDE ONLY</span>
           </div>
           <h1 className="mt-2 text-3xl font-bold tracking-tight">{t.pages.privacyTitle}</h1>
-          <ul className="mt-5 list-disc space-y-2.5 pl-5 text-sm text-slate-700 dark:text-zinc-300">
+          <ul className="mt-5 list-disc space-y-2.5 pl-5 text-sm text-[var(--gc-muted)]">
             {guarantees.map((g) => (
               <li key={g}>{g}</li>
             ))}
@@ -42,10 +42,10 @@ export function PrivacyPage() {
         </section>
 
         {/* Opt-In Local History Management */}
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/60 space-y-4">
+        <section className="space-y-4 rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
-              <History className="h-5 w-5 text-cyan-500" />
+              <History className="h-5 w-5 text-[var(--gc-accent)]" />
               <h2 className="text-lg font-bold">{t.common.historyTitle}</h2>
             </div>
 
@@ -66,20 +66,20 @@ export function PrivacyPage() {
               type="checkbox"
               checked={optIn}
               onChange={(e) => setOptIn(e.target.checked)}
-              className="h-4 w-4 accent-cyan-500"
+              className="h-4 w-4 accent-[var(--gc-accent)]"
             />
             <span>{t.common.historyOptIn}</span>
           </label>
 
           {entries.length === 0 ? (
-            <p className="text-sm text-slate-500 dark:text-zinc-400">{t.common.noHistory}</p>
+            <p className="text-sm text-[var(--gc-muted)]">{t.common.noHistory}</p>
           ) : (
-            <div className="divide-y divide-slate-100 dark:divide-zinc-800">
+            <div className="divide-y divide-[var(--gc-border)]">
               {entries.map((entry) => (
                 <div key={entry.id} className="flex flex-wrap items-center justify-between gap-3 py-3 text-sm">
                   <div>
                     <p className="font-semibold">{entry.deviceName}</p>
-                    <p className="font-mono text-xs text-slate-500 dark:text-zinc-400">
+                    <p className="font-mono text-xs text-[var(--gc-muted)]">
                       {new Date(entry.createdAt).toLocaleString()} · {entry.summary}
                     </p>
                   </div>

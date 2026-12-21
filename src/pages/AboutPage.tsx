@@ -41,13 +41,13 @@ export function AboutPage() {
         path="/about"
       />
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
-        <section className="rounded-2xl border border-slate-200 bg-white/90 p-6 dark:border-zinc-800 dark:bg-zinc-900/70 sm:p-8">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-cyan-600 dark:text-cyan-400">
+        <section className="rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-6 sm:p-8">
+          <div className="inline-flex items-center gap-2 text-xs font-mono text-[var(--gc-accent)]">
             <CheckCircle2 className="h-4 w-4" />
             <span>gear.anubis.id.vn · V1.0</span>
           </div>
           <h1 className="mt-2 text-3xl font-bold tracking-tight">{t.pages.aboutTitle}</h1>
-          <p className="mt-3 text-base text-slate-600 dark:text-zinc-300">
+          <p className="mt-3 text-base text-[var(--gc-muted)]">
             {locale === 'vi'
               ? 'GearCheck (Test Your Gear. Know Your Hardware.) được xây dựng dành cho người dùng phổ thông kiểm tra máy mới/cũ, kỹ thuật viên sửa chữa laptop/gear và các phòng máy.'
               : 'GearCheck (Test Your Gear. Know Your Hardware.) is built for everyday buyers checking new or used hardware, repair technicians, and gaming cafes.'}
@@ -58,11 +58,13 @@ export function AboutPage() {
           {features.map(({ icon: Icon, title, desc }) => (
             <div
               key={title}
-              className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/60"
+              className="rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-6"
             >
-              <Icon className="h-6 w-6 text-cyan-600 dark:text-cyan-400" />
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[color-mix(in_srgb,var(--gc-accent)_35%,transparent)] bg-[var(--gc-accent-soft)] text-[var(--gc-accent)]">
+                <Icon className="h-5 w-5" />
+              </span>
               <h2 className="mt-4 text-base font-bold">{title}</h2>
-              <p className="mt-2 text-sm text-slate-600 dark:text-zinc-400">{desc}</p>
+              <p className="mt-2 text-sm text-[var(--gc-muted)]">{desc}</p>
             </div>
           ))}
         </div>
@@ -70,13 +72,13 @@ export function AboutPage() {
         <div className="flex flex-wrap gap-3">
           <Link
             to="/full-test"
-            className="rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-cyan-500 dark:bg-cyan-500 dark:text-zinc-950"
+            className="rounded-xl px-5 py-2.5 text-sm font-semibold shadow-sm transition gc-accent-btn"
           >
             {t.home.ctaFullTest}
           </Link>
           <Link
             to="/guide"
-            className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold dark:border-zinc-700"
+            className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-surface-2)] px-5 py-2.5 text-sm font-semibold text-[var(--gc-text)] transition hover:border-[var(--gc-accent)]"
           >
             {t.nav.guide}
           </Link>

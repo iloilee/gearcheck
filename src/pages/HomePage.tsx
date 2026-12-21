@@ -175,7 +175,10 @@ export function HomePage() {
           <h2 className="text-xl font-bold tracking-tight sm:text-2xl">{t.home.modulesHeading}</h2>
           <div className="grid gap-5 lg:grid-cols-3">
             {modules.map(({ to, icon: Icon, title, desc, badge, quickLinks }) => (
-              <div key={to} className="gc-card-interactive flex flex-col justify-between rounded-2xl p-6">
+              <div
+                key={to}
+                className="gc-card-interactive group relative flex cursor-pointer flex-col justify-between rounded-2xl p-6"
+              >
                 <div>
                   <div className="flex items-center justify-between">
                     <span
@@ -200,12 +203,14 @@ export function HomePage() {
                     </span>
                   </div>
 
-                  <h3 className="mt-4 text-lg font-bold">{title}</h3>
+                  <h3 className="mt-4 text-lg font-bold transition-colors group-hover:text-[var(--gc-accent)]">
+                    {title}
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--gc-muted)' }}>
                     {desc}
                   </p>
 
-                  <div className="mt-4 flex flex-wrap gap-1.5">
+                  <div className="relative z-10 mt-4 flex flex-wrap gap-1.5">
                     {quickLinks.map((ql) => (
                       <Link
                         key={ql.to}
@@ -225,11 +230,11 @@ export function HomePage() {
 
                 <Link
                   to={to}
-                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold transition hover:underline"
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-bold transition hover:underline after:absolute after:inset-0 after:rounded-2xl after:content-['']"
                   style={{ color: 'var(--gc-accent)' }}
                 >
                   {t.common.startTest}
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </Link>
               </div>
             ))}

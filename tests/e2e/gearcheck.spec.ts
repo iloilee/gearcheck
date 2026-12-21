@@ -15,6 +15,18 @@ test.describe('GearCheck E2E & Zero-Telemetry Suite', () => {
     await expect(page.getByRole('heading', { level: 1 })).toContainText('Technical-Grade Online PC Peripheral Diagnostics');
   });
 
+  test('HomePage module cards navigate on card body click while preserving quick-link pills', async ({ page }) => {
+    await page.goto('/');
+    const box = await page.getByRole('heading', { name: 'Display Test' }).boundingBox();
+    expect(box).not.toBeNull();
+    await page.mouse.click(box!.x + box!.width / 2, box!.y + box!.height / 2);
+    await expect(page).toHaveURL(/\/display$/);
+
+    await page.goto('/');
+    await page.getByRole('link', { name: 'Dead Pixel' }).click();
+    await expect(page).toHaveURL(/\/display\/pixel-test$/);
+  });
+
   test('Display Hub & Pixel stage keyboard navigation + Resolution metrics', async ({ page }) => {
     await page.goto('/display');
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
