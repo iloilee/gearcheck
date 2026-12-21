@@ -29,8 +29,8 @@ export function MouseTestPage({ slug }: { slug: MouseTestSlug }) {
 
         <MouseWorkspace mode={slug} />
 
-        <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/60">
-          <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+        <div className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-4">
+          <p className="mb-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--gc-muted)]">
             {locale === 'vi' ? 'Các bài kiểm tra chuột khác' : 'Other Mouse Tests'}
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -38,10 +38,10 @@ export function MouseTestPage({ slug }: { slug: MouseTestSlug }) {
               <Link
                 key={item.slug}
                 to={`/mouse/${item.slug}`}
-                className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
                   item.slug === slug
-                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700'
+                    ? 'border-[var(--gc-accent)] bg-[var(--gc-accent-soft)] text-[var(--gc-accent)]'
+                    : 'border-[var(--gc-border)] bg-[var(--gc-surface-2)] text-[var(--gc-muted)] hover:border-[var(--gc-accent)] hover:text-[var(--gc-text)]'
                 }`}
               >
                 {item.title[locale]}

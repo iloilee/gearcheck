@@ -47,14 +47,14 @@ export function VirtualKeyboard({
     const highlighted = isCodeInGroup(keyDef.code, groupFilter);
 
     let stateStyle =
-      'border-slate-300 bg-slate-100 text-slate-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300';
+      'border-[var(--gc-border)] bg-[var(--gc-surface-2)] text-[var(--gc-text)]';
 
     if (isStuck || hasChatter) {
       stateStyle =
         'border-amber-500 bg-amber-500/20 text-amber-800 dark:border-amber-400 dark:bg-amber-500/25 dark:text-amber-200 ring-1 ring-amber-400/50';
     } else if (isActive) {
       stateStyle =
-        'border-cyan-400 bg-cyan-500 text-zinc-950 font-bold shadow-[0_0_12px_rgba(34,211,238,0.45)] scale-[0.97]';
+        'border-[#60a5fa] bg-[#3b82f6] text-white font-bold shadow-[0_0_12px_rgba(59,130,246,0.5)] scale-[0.97]';
     } else if (isTested) {
       stateStyle =
         'border-emerald-500/50 bg-emerald-500/15 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/20 dark:text-emerald-200';
@@ -82,7 +82,7 @@ export function VirtualKeyboard({
 
   return (
     <div className="space-y-3">
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white/90 p-3 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/90 sm:p-4">
+      <div className="overflow-x-auto rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-3 shadow-sm sm:p-4">
         <div className="flex min-w-[680px] gap-3">
           {/* Main block */}
           <div className="flex flex-[15] flex-col gap-1.5">
@@ -123,13 +123,13 @@ export function VirtualKeyboard({
       </div>
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 dark:text-zinc-400">
+      <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--gc-muted)]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded border border-slate-300 bg-slate-100 dark:border-zinc-700 dark:bg-zinc-900" />
+          <span className="h-3 w-3 rounded border border-[var(--gc-border)] bg-[var(--gc-surface-2)]" />
           {t.keyboard.legendUntested}
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-3 w-3 rounded border border-cyan-400 bg-cyan-500" />
+          <span className="h-3 w-3 rounded border border-[#60a5fa] bg-[#3b82f6]" />
           {t.keyboard.legendActive}
         </span>
         <span className="inline-flex items-center gap-1.5">

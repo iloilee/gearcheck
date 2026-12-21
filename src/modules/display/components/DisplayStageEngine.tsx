@@ -124,7 +124,7 @@ export function DisplayStageEngine({ patterns, isOpen, initialIndex = 0, onClose
 
       <div
         onClick={(e) => e.stopPropagation()}
-        className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 flex-wrap items-center gap-2 rounded-2xl border border-zinc-700/80 bg-zinc-950/90 px-3.5 py-2 text-xs text-zinc-100 shadow-2xl backdrop-blur transition-opacity duration-200 ${
+        className={`fixed bottom-5 left-1/2 z-50 flex -translate-x-1/2 flex-wrap items-center gap-2 rounded-2xl border border-[#25334d] bg-[#090d16]/90 px-3.5 py-2 text-xs text-[#f1f5f9] shadow-2xl backdrop-blur transition-opacity duration-200 ${
           hudVisible ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
@@ -133,16 +133,16 @@ export function DisplayStageEngine({ patterns, isOpen, initialIndex = 0, onClose
             type="button"
             onClick={goPrev}
             aria-label="Previous pattern"
-            className="rounded-lg border border-zinc-700 p-1.5 hover:border-cyan-400 hover:text-cyan-300"
+            className="rounded-lg border border-[#25334d] p-1.5 hover:border-[#60a5fa] hover:text-[#60a5fa]"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
         )}
 
         <div className="px-2 font-mono" data-testid="display-stage-label">
-          <span className="font-semibold text-cyan-300">{current.label}</span>
+          <span className="font-semibold text-[#60a5fa]">{current.label}</span>
           {patterns.length > 1 && (
-            <span className="ml-2 text-zinc-400">
+            <span className="ml-2 text-[#94a3b8]">
               {index + 1}/{patterns.length}
             </span>
           )}
@@ -153,21 +153,21 @@ export function DisplayStageEngine({ patterns, isOpen, initialIndex = 0, onClose
             type="button"
             onClick={goNext}
             aria-label="Next pattern"
-            className="rounded-lg border border-zinc-700 p-1.5 hover:border-cyan-400 hover:text-cyan-300"
+            className="rounded-lg border border-[#25334d] p-1.5 hover:border-[#60a5fa] hover:text-[#60a5fa]"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
         )}
 
         {patterns.length > 1 && (
-          <div className="flex items-center gap-1.5 border-l border-zinc-800 pl-2">
+          <div className="flex items-center gap-1.5 border-l border-[#25334d] pl-2">
             <button
               type="button"
               onClick={() => setAutoCycle((prev) => !prev)}
               className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 font-medium ${
                 autoCycle
-                  ? 'border-cyan-500 bg-cyan-500/20 text-cyan-300'
-                  : 'border-zinc-700 text-zinc-300 hover:border-zinc-500'
+                  ? 'border-[#3b82f6] bg-[#3b82f6]/20 text-[#60a5fa]'
+                  : 'border-[#25334d] text-[#f1f5f9] hover:border-[#3b82f6]'
               }`}
             >
               {autoCycle ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -177,7 +177,7 @@ export function DisplayStageEngine({ patterns, isOpen, initialIndex = 0, onClose
               aria-label="Auto-cycle interval"
               value={intervalSec}
               onChange={(e) => setIntervalSec(Number(e.target.value))}
-              className="rounded-lg border border-zinc-700 bg-zinc-900 px-1.5 py-1 font-mono text-xs text-zinc-200"
+              className="rounded-lg border border-[#25334d] bg-[#111827] px-1.5 py-1 font-mono text-xs text-[#f1f5f9]"
             >
               {[1, 2, 3, 5, 8, 10].map((s) => (
                 <option key={s} value={s}>
@@ -188,12 +188,12 @@ export function DisplayStageEngine({ patterns, isOpen, initialIndex = 0, onClose
           </div>
         )}
 
-        <div className="flex items-center gap-1.5 border-l border-zinc-800 pl-2">
+        <div className="flex items-center gap-1.5 border-l border-[#25334d] pl-2">
           {isSupported && (
             <button
               type="button"
               onClick={() => void toggleFullscreen()}
-              className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 px-2.5 py-1 hover:border-cyan-400 hover:text-cyan-300"
+              className="inline-flex items-center gap-1 rounded-lg border border-[#25334d] px-2.5 py-1 hover:border-[#60a5fa] hover:text-[#60a5fa]"
             >
               {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
               <span>{isFullscreen ? t.common.exitFullscreen : t.common.fullscreen}</span>
@@ -204,7 +204,7 @@ export function DisplayStageEngine({ patterns, isOpen, initialIndex = 0, onClose
             type="button"
             onClick={() => setHudVisible(false)}
             title={t.display.hideHud}
-            className="rounded-lg border border-zinc-700 p-1.5 hover:border-cyan-400 hover:text-cyan-300"
+            className="rounded-lg border border-[#25334d] p-1.5 hover:border-[#60a5fa] hover:text-[#60a5fa]"
           >
             <EyeOff className="h-3.5 w-3.5" />
           </button>
@@ -229,7 +229,7 @@ export function DisplayStageEngine({ patterns, isOpen, initialIndex = 0, onClose
             setHudVisible(true);
           }}
           aria-label={t.display.showHud}
-          className="fixed bottom-3 right-3 z-50 rounded-full border border-zinc-700/60 bg-zinc-950/60 p-2 text-zinc-400 opacity-30 transition hover:opacity-100"
+          className="fixed bottom-3 right-3 z-50 rounded-full border border-[#25334d] bg-[#090d16]/75 p-2 text-[#94a3b8] opacity-30 transition hover:opacity-100"
         >
           <Eye className="h-4 w-4" />
         </button>

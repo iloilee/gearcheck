@@ -54,10 +54,10 @@ export function ResolutionInfoPanel() {
       {cards.map((c) => (
         <div
           key={c.label}
-          className="rounded-xl border border-slate-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900/70"
+          className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-4"
         >
-          <p className="text-xs text-slate-500 dark:text-zinc-400">{c.label}</p>
-          <p className="mt-1.5 font-mono text-xl font-bold tabular-nums text-cyan-700 dark:text-cyan-400">
+          <p className="text-xs text-[var(--gc-muted)]">{c.label}</p>
+          <p className="mt-1.5 font-mono text-xl font-bold tabular-nums text-[var(--gc-accent)]">
             {c.value}
           </p>
         </div>
@@ -99,13 +99,13 @@ export function RefreshRateEstimatorPanel() {
   };
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-zinc-800 dark:bg-zinc-900/70">
+    <div className="rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+          <p className="text-xs font-mono uppercase tracking-wider text-[var(--gc-muted)]">
             requestAnimationFrame (Browser Estimator)
           </p>
-          <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-cyan-600 dark:text-cyan-400" data-testid="refresh-hz-value">
+          <p className="mt-1 font-mono text-4xl font-bold tabular-nums text-[var(--gc-accent)]" data-testid="refresh-hz-value">
             {estimate.hz > 0 ? `${estimate.hz} Hz` : '-- Hz'}
           </p>
         </div>
@@ -114,7 +114,7 @@ export function RefreshRateEstimatorPanel() {
           <button
             type="button"
             onClick={() => setRunning((r) => !r)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold hover:border-cyan-500 dark:border-zinc-700"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--gc-border)] bg-[var(--gc-surface-2)] px-3 py-2 text-xs font-semibold text-[var(--gc-text)] transition hover:border-[var(--gc-accent)]"
           >
             {running ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             <span>{running ? (locale === 'vi' ? 'Tạm dừng' : 'Pause') : (locale === 'vi' ? 'Tiếp tục' : 'Resume')}</span>
@@ -122,7 +122,7 @@ export function RefreshRateEstimatorPanel() {
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 px-3 py-2 text-xs font-semibold hover:border-cyan-500 dark:border-zinc-700"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--gc-border)] bg-[var(--gc-surface-2)] px-3 py-2 text-xs font-semibold text-[var(--gc-text)] transition hover:border-[var(--gc-accent)]"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             <span>{locale === 'vi' ? 'Đo lại' : 'Reset'}</span>
@@ -131,22 +131,22 @@ export function RefreshRateEstimatorPanel() {
       </div>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/70">
-          <p className="text-xs text-slate-500 dark:text-zinc-400">{locale === 'vi' ? 'Chu kỳ trung bình' : 'Avg Frame Time'}</p>
+        <div className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-bg)] p-3">
+          <p className="text-xs text-[var(--gc-muted)]">{locale === 'vi' ? 'Chu kỳ trung bình' : 'Avg Frame Time'}</p>
           <p className="mt-1 font-mono text-base font-semibold tabular-nums">{estimate.avgFrameMs} ms</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/70">
-          <p className="text-xs text-slate-500 dark:text-zinc-400">Min / Max</p>
+        <div className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-bg)] p-3">
+          <p className="text-xs text-[var(--gc-muted)]">Min / Max</p>
           <p className="mt-1 font-mono text-base font-semibold tabular-nums">
             {estimate.minFrameMs} / {estimate.maxFrameMs} ms
           </p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/70">
-          <p className="text-xs text-slate-500 dark:text-zinc-400">{locale === 'vi' ? 'Độ ổn định' : 'Frame Stability'}</p>
+        <div className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-bg)] p-3">
+          <p className="text-xs text-[var(--gc-muted)]">{locale === 'vi' ? 'Độ ổn định' : 'Frame Stability'}</p>
           <p className="mt-1 font-mono text-base font-semibold tabular-nums">{estimate.stabilityPct}%</p>
         </div>
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/70">
-          <p className="text-xs text-slate-500 dark:text-zinc-400">{locale === 'vi' ? 'Số mẫu' : 'Samples'}</p>
+        <div className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-bg)] p-3">
+          <p className="text-xs text-[var(--gc-muted)]">{locale === 'vi' ? 'Số mẫu' : 'Samples'}</p>
           <p className="mt-1 font-mono text-base font-semibold tabular-nums">{estimate.sampleCount}</p>
         </div>
       </div>
@@ -185,7 +185,7 @@ export function MotionPursuitPanel() {
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
 
-      ctx.fillStyle = '#09090b';
+      ctx.fillStyle = '#090d16';
       ctx.fillRect(0, 0, w, h);
 
       const elapsedSec = paused ? 0 : (now - start) / 1000;
@@ -193,13 +193,13 @@ export function MotionPursuitPanel() {
 
       lanes.forEach((lane, i) => {
         const y0 = i * laneH;
-        ctx.strokeStyle = '#27272a';
+        ctx.strokeStyle = '#25334d';
         ctx.beginPath();
         ctx.moveTo(0, y0);
         ctx.lineTo(w, y0);
         ctx.stroke();
 
-        ctx.fillStyle = '#a1a1aa';
+        ctx.fillStyle = '#94a3b8';
         ctx.font = '12px monospace';
         ctx.fillText(lane.label, 14, y0 + 22);
 
@@ -211,7 +211,7 @@ export function MotionPursuitPanel() {
         // Main pursuit block with high-contrast center bar
         ctx.fillStyle = lane.color;
         ctx.fillRect(x, y, blockW, blockH);
-        ctx.fillStyle = '#09090b';
+        ctx.fillStyle = '#090d16';
         ctx.fillRect(x + 12, y + 6, 8, blockH - 12);
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(x + 30, y + 6, 8, blockH - 12);
@@ -225,14 +225,14 @@ export function MotionPursuitPanel() {
   }, [paused]);
 
   return (
-    <div ref={boxRef} className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
-      <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-2.5 text-xs text-zinc-300">
+    <div ref={boxRef} className="overflow-hidden rounded-2xl border border-[#25334d] bg-[#090d16]">
+      <div className="flex items-center justify-between border-b border-[#25334d] px-4 py-2.5 text-xs text-[#f1f5f9]">
         <span className="font-mono">Pursuit Motion Lanes (240 / 480 / 960 px/s)</span>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={() => setPaused((p) => !p)}
-            className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 px-2.5 py-1 hover:border-cyan-400"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#25334d] bg-[#111827] px-2.5 py-1 transition hover:border-[#3b82f6]"
           >
             {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
             <span>{paused ? (locale === 'vi' ? 'Chạy' : 'Run') : (locale === 'vi' ? 'Dừng' : 'Pause')}</span>
@@ -240,7 +240,7 @@ export function MotionPursuitPanel() {
           <button
             type="button"
             onClick={() => void toggleFullscreen()}
-            className="inline-flex items-center gap-1 rounded-lg border border-zinc-700 px-2.5 py-1 hover:border-cyan-400"
+            className="inline-flex items-center gap-1 rounded-lg border border-[#25334d] bg-[#111827] px-2.5 py-1 transition hover:border-[#3b82f6]"
           >
             <Maximize className="h-3.5 w-3.5" />
             <span>{isFullscreen ? t.common.exitFullscreen : t.common.fullscreen}</span>

@@ -15,13 +15,13 @@ export function KeyboardHubPage() {
     <>
       <SeoHead title={t.keyboard.hubTitle} description={t.keyboard.hubDesc} path="/keyboard" />
       <div className="mx-auto max-w-7xl space-y-8 px-4 py-8 sm:px-6">
-        <section className="rounded-2xl border border-slate-200 bg-white/90 p-6 dark:border-zinc-800 dark:bg-zinc-900/70">
-          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+        <section className="rounded-2xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-6">
+          <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--gc-accent)]">
             <Keyboard className="h-4 w-4" />
             <span>Keyboard Diagnostics · 8 Routes</span>
           </div>
           <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">{t.keyboard.hubTitle}</h1>
-          <p className="mt-1.5 max-w-2xl text-sm text-slate-600 dark:text-zinc-400">{t.keyboard.hubDesc}</p>
+          <p className="mt-1.5 max-w-2xl text-sm text-[var(--gc-muted)]">{t.keyboard.hubDesc}</p>
         </section>
 
         <KeyboardWorkspace mode="hub" />
@@ -35,7 +35,7 @@ export function KeyboardHubPage() {
           const items = KEYBOARD_TEST_CATALOG.filter((item) => item.group === groupKey);
           return (
             <section key={groupKey} className="space-y-3">
-              <h2 className="text-base font-bold tracking-tight text-slate-800 dark:text-zinc-200">
+              <h2 className="text-base font-bold tracking-tight text-[var(--gc-text)]">
                 {t.keyboard.groups[groupKey]}
               </h2>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -43,16 +43,16 @@ export function KeyboardHubPage() {
                   <Link
                     key={item.slug}
                     to={`/keyboard/${item.slug}`}
-                    className="group rounded-xl border border-slate-200 bg-white p-5 transition hover:-translate-y-0.5 hover:border-indigo-500/60 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60 dark:hover:border-indigo-400/50"
+                    className="gc-card-interactive group rounded-xl p-5 hover:-translate-y-0.5"
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-sm font-bold group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+                      <h3 className="text-sm font-bold transition-colors group-hover:text-[var(--gc-accent)]">
                         {item.title[locale]}
                       </h3>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-indigo-500" />
+                      <ArrowRight className="h-4 w-4 shrink-0 text-[var(--gc-muted)] transition group-hover:translate-x-0.5 group-hover:text-[var(--gc-accent)]" />
                     </div>
-                    <p className="mt-1.5 text-xs text-slate-600 dark:text-zinc-400">{item.description[locale]}</p>
-                    <p className="mt-3 font-mono text-[11px] text-slate-400 dark:text-zinc-500">
+                    <p className="mt-1.5 text-xs text-[var(--gc-muted)]">{item.description[locale]}</p>
+                    <p className="mt-3 font-mono text-[11px] text-[var(--gc-muted)] opacity-75">
                       /keyboard/{item.slug}
                     </p>
                   </Link>

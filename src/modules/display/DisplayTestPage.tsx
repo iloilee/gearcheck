@@ -48,7 +48,7 @@ export function DisplayTestPage({ slug }: { slug: DisplayTestSlug }) {
                 setStageOpen(true);
               }}
               data-testid="launch-display-stage"
-              className="inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-cyan-500 dark:bg-cyan-500 dark:text-zinc-950 dark:hover:bg-cyan-400"
+              className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm transition gc-accent-btn"
             >
               <Maximize className="h-4 w-4" />
               {t.common.startTest}
@@ -62,8 +62,8 @@ export function DisplayTestPage({ slug }: { slug: DisplayTestSlug }) {
 
         {meta.mode === 'stage' && (
           <div className="space-y-4">
-            <div className="rounded-xl border border-slate-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/60">
-              <p className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+            <div className="rounded-xl border border-[var(--gc-border)] bg-[var(--gc-surface)] p-5">
+              <p className="text-xs font-mono uppercase tracking-wider text-[var(--gc-muted)]">
                 {locale === 'vi' ? 'Chọn nhanh mẫu kiểm tra' : 'Quick Pattern Launcher'}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -76,14 +76,14 @@ export function DisplayTestPage({ slug }: { slug: DisplayTestSlug }) {
                       setStartIdx(idx);
                       setStageOpen(true);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-800 transition hover:border-cyan-500 hover:text-cyan-600 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-cyan-400 dark:hover:text-cyan-300"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--gc-border)] bg-[var(--gc-surface-2)] px-3 py-2 text-xs font-medium text-[var(--gc-text)] transition hover:border-[var(--gc-accent)] hover:text-[var(--gc-accent)]"
                   >
-                    <Play className="h-3 w-3 text-cyan-500" />
+                    <Play className="h-3 w-3 text-[var(--gc-accent)]" />
                     {p.label}
                   </button>
                 ))}
               </div>
-              <p className="mt-4 text-xs text-slate-500 dark:text-zinc-400">{t.display.shortcutsHint}</p>
+              <p className="mt-4 text-xs text-[var(--gc-muted)]">{t.display.shortcutsHint}</p>
             </div>
           </div>
         )}

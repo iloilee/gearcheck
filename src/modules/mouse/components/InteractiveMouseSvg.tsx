@@ -20,15 +20,15 @@ export function InteractiveMouseSvg({
   const showSide = layoutMode === '5-btn' || layoutMode === 'custom';
 
   const fillFor = (btn: number) => {
-    if (isPressed(btn)) return '#22d3ee';
+    if (isPressed(btn)) return '#3b82f6';
     if (hasClicks(btn)) return 'rgba(16, 185, 129, 0.35)';
-    return 'rgba(63, 63, 70, 0.45)';
+    return 'rgba(37, 51, 77, 0.55)';
   };
 
   const strokeFor = (btn: number) => {
-    if (isPressed(btn)) return '#67e8f9';
+    if (isPressed(btn)) return '#60a5fa';
     if (hasClicks(btn)) return '#10b981';
-    return '#52525b';
+    return '#334155';
   };
 
   return (
@@ -41,8 +41,8 @@ export function InteractiveMouseSvg({
         {/* Outer body */}
         <path
           d="M 55 95 C 55 38, 185 38, 185 95 L 192 225 C 192 290, 160 315, 120 315 C 80 315, 48 290, 48 225 Z"
-          fill="#18181b"
-          stroke="#3f3f46"
+          fill="#111827"
+          stroke="#25334d"
           strokeWidth="3"
         />
 
@@ -53,7 +53,7 @@ export function InteractiveMouseSvg({
           stroke={strokeFor(0)}
           strokeWidth="2.5"
         />
-        <text x="84" y="102" textAnchor="middle" className="fill-zinc-100 font-mono text-[11px] font-bold">
+        <text x="84" y="102" textAnchor="middle" className="fill-[#f1f5f9] font-mono text-[11px] font-bold">
           L ({buttonCounts[0] ?? 0})
         </text>
 
@@ -64,7 +64,7 @@ export function InteractiveMouseSvg({
           stroke={strokeFor(2)}
           strokeWidth="2.5"
         />
-        <text x="155" y="102" textAnchor="middle" className="fill-zinc-100 font-mono text-[11px] font-bold">
+        <text x="155" y="102" textAnchor="middle" className="fill-[#f1f5f9] font-mono text-[11px] font-bold">
           R ({buttonCounts[2] ?? 0})
         </text>
 
@@ -80,12 +80,12 @@ export function InteractiveMouseSvg({
           strokeWidth="2.5"
         />
         {lastScrollDir === 'up' && (
-          <path d="M 120 71 L 115 79 L 125 79 Z" fill="#22d3ee" />
+          <path d="M 120 71 L 115 79 L 125 79 Z" fill="#60a5fa" />
         )}
         {lastScrollDir === 'down' && (
-          <path d="M 120 113 L 115 105 L 125 105 Z" fill="#22d3ee" />
+          <path d="M 120 113 L 115 105 L 125 105 Z" fill="#60a5fa" />
         )}
-        <text x="120" y="96" textAnchor="middle" className="fill-zinc-100 font-mono text-[10px] font-bold">
+        <text x="120" y="96" textAnchor="middle" className="fill-[#f1f5f9] font-mono text-[10px] font-bold">
           {buttonCounts[1] ?? 0}
         </text>
 
@@ -102,7 +102,7 @@ export function InteractiveMouseSvg({
               stroke={strokeFor(4)}
               strokeWidth="2"
             />
-            <text x="27" y="175" textAnchor="middle" className="fill-zinc-400 font-mono text-[10px]">
+            <text x="27" y="175" textAnchor="middle" className="fill-[#94a3b8] font-mono text-[10px]">
               F:{buttonCounts[4] ?? 0}
             </text>
 
@@ -116,14 +116,14 @@ export function InteractiveMouseSvg({
               stroke={strokeFor(3)}
               strokeWidth="2"
             />
-            <text x="27" y="219" textAnchor="middle" className="fill-zinc-400 font-mono text-[10px]">
+            <text x="27" y="219" textAnchor="middle" className="fill-[#94a3b8] font-mono text-[10px]">
               B:{buttonCounts[3] ?? 0}
             </text>
           </>
         )}
 
         {/* GearCheck badge on palm rest */}
-        <text x="120" y="252" textAnchor="middle" className="fill-zinc-500 font-mono text-[11px] tracking-widest">
+        <text x="120" y="252" textAnchor="middle" className="fill-[#64748b] font-mono text-[11px] tracking-widest">
           GEARCHECK
         </text>
       </svg>
