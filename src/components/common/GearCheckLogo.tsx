@@ -7,8 +7,8 @@ export function GearCheckLogo({ className = 'h-7 w-7' }: { className?: string })
     <svg viewBox="0 0 64 64" className={className} fill="none" aria-hidden="true">
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#0ea5e9" />
-          <stop offset="100%" stopColor="#10b981" />
+          <stop offset="0%" stopColor="#2563eb" />
+          <stop offset="100%" stopColor="#4f46e5" />
         </linearGradient>
       </defs>
       <rect width="64" height="64" rx="15" fill={`url(#${gradId})`} />
@@ -16,7 +16,7 @@ export function GearCheckLogo({ className = 'h-7 w-7' }: { className?: string })
       <polyline
         points="23,28 29.5,34.5 41.5,22"
         fill="none"
-        stroke="#047857"
+        stroke="#1d4ed8"
         strokeWidth="5"
         strokeLinecap="round"
         strokeLinejoin="round"
