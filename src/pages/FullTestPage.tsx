@@ -442,7 +442,7 @@ export function FullTestPage() {
                 <p className="text-sm text-[var(--gc-muted)]">
                   {locale === 'vi'
                     ? 'Nhấn thử các phím trên bàn phím vật lý của bạn — hệ thống tự động ghi nhận số phím và cảnh báo chatter.'
-                    : 'Press keys on your physical keyboard — GearCheck automatically records detected keys and chatter alerts.'}
+                    : 'Press keys on your physical keyboard — Anubis GearCheck automatically records detected keys and chatter alerts.'}
                 </p>
               </div>
               <StatusBadge status={keyboardOverall} />
@@ -541,7 +541,7 @@ export function FullTestPage() {
             <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--gc-border)] pb-4">
               <div>
                 <p className="font-mono text-xs uppercase tracking-widest text-[var(--gc-accent-text)]">
-                  GearCheck Diagnostic Report
+                  Anubis GearCheck Diagnostic Report
                 </p>
                 <h2 className="mt-1 text-2xl font-bold">{deviceName.trim() || 'PC / Laptop Hardware Check'}</h2>
                 <p className="mt-1 font-mono text-xs text-[var(--gc-muted)]">

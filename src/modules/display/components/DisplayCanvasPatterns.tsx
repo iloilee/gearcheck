@@ -271,7 +271,7 @@ function SharpnessView({ locale }: { locale: Locale }) {
           <p className="font-mono text-xs font-bold uppercase text-zinc-600">
             {locale === 'vi' ? 'Kiểm tra độ nét chữ' : 'Font & Edge Sharpness'}
           </p>
-          <p className="mt-3 text-2xl font-bold">GearCheck 1234567890</p>
+          <p className="mt-3 text-2xl font-bold">Anubis GearCheck 1234567890</p>
           <p className="mt-2 text-base">The quick brown fox jumps over the lazy dog · Kiểm tra dấu tiếng Việt</p>
           <p className="mt-2 text-xs">12px crisp legibility · Áo mới Cà Mau · 0123456789 ABCDEF</p>
           <p className="mt-2 font-mono text-[10px]">10px mono: 0xDEADBEEF · 1920x1080 · RGB Subpixel</p>

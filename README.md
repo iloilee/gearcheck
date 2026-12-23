@@ -1,4 +1,4 @@
-# GearCheck
+# Anubis GearCheck
 
 **Test Your Gear. Know Your Hardware.**
 

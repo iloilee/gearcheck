@@ -142,9 +142,9 @@ export function InteractiveMouseSvg({
           </>
         )}
 
-        {/* GearCheck badge on palm rest */}
-        <text x="120" y="252" textAnchor="middle" fill="var(--gc-muted)" className="font-mono text-[11px] tracking-widest">
-          GEARCHECK
+        {/* Anubis GearCheck badge on palm rest */}
+        <text x="120" y="252" textAnchor="middle" fill="var(--gc-muted)" className="font-mono text-[9px] tracking-wider">
+          ANUBIS GEARCHECK
         </text>
       </svg>
 
