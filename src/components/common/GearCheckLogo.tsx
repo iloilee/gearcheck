@@ -1,55 +1,33 @@
+import { useId } from 'react';
+
 export function GearCheckLogo({ className = 'h-7 w-7' }: { className?: string }) {
+  const gradId = useId();
+
   return (
-    <svg viewBox="0 0 40 40" className={className} fill="none" aria-hidden="true">
-      <rect
-        x="4"
-        y="6"
-        width="24"
-        height="16"
-        rx="3"
-        fill="var(--gc-accent-soft)"
-        stroke="var(--gc-accent)"
-        strokeWidth="2"
-      />
-      <path
-        d="M12 22v4M20 22v4M10 26h12"
-        stroke="var(--gc-accent)"
-        strokeWidth="1.8"
+    <svg viewBox="0 0 64 64" className={className} fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#0ea5e9" />
+          <stop offset="100%" stopColor="#10b981" />
+        </linearGradient>
+      </defs>
+      <rect width="64" height="64" rx="15" fill={`url(#${gradId})`} />
+      <rect x="13" y="15" width="38" height="26" rx="5.5" fill="#ffffff" />
+      <polyline
+        points="23,28 29.5,34.5 41.5,22"
+        fill="none"
+        stroke="#047857"
+        strokeWidth="5"
         strokeLinecap="round"
-      />
-      <rect
-        x="4"
-        y="29"
-        width="20"
-        height="5"
-        rx="1.5"
-        fill="var(--gc-surface)"
-        stroke="var(--gc-text)"
-        strokeWidth="1.6"
-      />
-      <path
-        d="M7.5 31.5h2M11.5 31.5h5M18.5 31.5h2"
-        stroke="var(--gc-accent)"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <rect
-        x="28"
-        y="19"
-        width="8"
-        height="14"
-        rx="4"
-        fill="var(--gc-surface)"
-        stroke="var(--gc-text)"
-        strokeWidth="1.7"
+        strokeLinejoin="round"
       />
       <line
-        x1="32"
-        y1="22"
-        x2="32"
-        y2="25"
-        stroke="var(--gc-accent)"
-        strokeWidth="2"
+        x1="23"
+        y1="48"
+        x2="41"
+        y2="48"
+        stroke="#ffffff"
+        strokeWidth="4.5"
         strokeLinecap="round"
       />
     </svg>
