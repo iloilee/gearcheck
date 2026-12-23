@@ -1,6 +1,6 @@
 export const vi = {
   brand: {
-    name: 'GearCheck',
+    name: 'Anubis GearCheck',
     slogan: 'Test Your Gear. Know Your Hardware.',
     subtitle: 'Bộ công cụ kiểm tra phần cứng PC trực tuyến',
     domain: 'gear.anubis.id.vn',
@@ -179,7 +179,7 @@ export const vi = {
     reportGeneratedAt: 'Thời gian kiểm tra',
   },
   pages: {
-    aboutTitle: 'Giới thiệu GearCheck',
+    aboutTitle: 'Giới thiệu Anubis GearCheck',
     guideTitle: 'Hướng dẫn kiểm tra phần cứng chuẩn kỹ thuật',
     privacyTitle: 'Chính sách quyền riêng tư & Không theo dõi',
   },

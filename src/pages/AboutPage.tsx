@@ -12,8 +12,8 @@ export function AboutPage() {
       title: locale === 'vi' ? 'Một nền tảng, ba bộ công cụ hợp nhất' : 'One App, Three Unified Diagnostic Hubs',
       desc:
         locale === 'vi'
-          ? 'GearCheck hợp nhất các bài kiểm tra tốt nhất cho Màn hình, Bàn phím và Chuột trên một giao diện kỹ thuật thống nhất, loại bỏ hoàn toàn các trang trùng lặp.'
-          : 'GearCheck unifies Display, Keyboard, and Mouse diagnostics under one technical interface without duplicate single-purpose pages.',
+          ? 'Anubis GearCheck hợp nhất các bài kiểm tra tốt nhất cho Màn hình, Bàn phím và Chuột trên một giao diện kỹ thuật thống nhất, loại bỏ hoàn toàn các trang trùng lặp.'
+          : 'Anubis GearCheck unifies Display, Keyboard, and Mouse diagnostics under one technical interface without duplicate single-purpose pages.',
     },
     {
       icon: Cpu,
@@ -37,7 +37,7 @@ export function AboutPage() {
     <>
       <SeoHead
         title={t.pages.aboutTitle}
-        description="About GearCheck — Test Your Gear. Know Your Hardware."
+        description="About Anubis GearCheck — Test Your Gear. Know Your Hardware."
         path="/about"
       />
       <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6">
@@ -49,8 +49,8 @@ export function AboutPage() {
           <h1 className="mt-2 text-3xl font-bold tracking-tight">{t.pages.aboutTitle}</h1>
           <p className="mt-3 text-base text-[var(--gc-muted)]">
             {locale === 'vi'
-              ? 'GearCheck (Test Your Gear. Know Your Hardware.) được xây dựng dành cho người dùng phổ thông kiểm tra máy mới/cũ, kỹ thuật viên sửa chữa laptop/gear và các phòng máy.'
-              : 'GearCheck (Test Your Gear. Know Your Hardware.) is built for everyday buyers checking new or used hardware, repair technicians, and gaming cafes.'}
+              ? 'Anubis GearCheck (Test Your Gear. Know Your Hardware.) được xây dựng dành cho người dùng phổ thông kiểm tra máy mới/cũ, kỹ thuật viên sửa chữa laptop/gear và các phòng máy.'
+              : 'Anubis GearCheck (Test Your Gear. Know Your Hardware.) is built for everyday buyers checking new or used hardware, repair technicians, and gaming cafes.'}
           </p>
         </section>
 

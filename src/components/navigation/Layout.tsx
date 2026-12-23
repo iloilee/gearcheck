@@ -57,7 +57,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2.5 group py-1">
             <GearCheckLogo className="h-8 w-8 shrink-0 transition-transform duration-150 group-hover:scale-105" />
-            <span className="text-sm font-bold tracking-tight">GearCheck</span>
+            <span className="whitespace-nowrap text-sm font-bold tracking-tight">Anubis GearCheck</span>
           </Link>
 
           <nav
@@ -154,7 +154,7 @@ export function Layout({ children }: { children: ReactNode }) {
       >
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
           <p className="text-xs" style={{ color: 'var(--gc-muted)' }}>
-            © 2026 <strong className="font-semibold" style={{ color: 'var(--gc-text)' }}>GearCheck</strong> - Developed by{' '}
+            © 2026 <strong className="font-semibold" style={{ color: 'var(--gc-text)' }}>Anubis GearCheck</strong> - Developed by{' '}
             <strong className="font-semibold" style={{ color: 'var(--gc-text)' }}>iloilee</strong>
           </p>
 

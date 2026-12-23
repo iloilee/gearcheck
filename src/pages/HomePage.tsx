@@ -78,8 +78,8 @@ export function HomePage() {
         rawTitle
         title={
           locale === 'vi'
-            ? 'GearCheck | Kiểm tra Màn hình, Bàn phím & Chuột Online'
-            : 'GearCheck | Online PC Hardware Testing Toolkit'
+            ? 'Anubis GearCheck | Kiểm tra Màn hình, Bàn phím & Chuột Online'
+            : 'Anubis GearCheck | Online PC Hardware Testing Toolkit'
         }
         description={t.home.heroDesc}
         path="/"

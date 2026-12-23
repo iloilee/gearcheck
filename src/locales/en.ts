@@ -2,7 +2,7 @@ import type { TranslationDict } from './vi';
 
 export const en: TranslationDict = {
   brand: {
-    name: 'GearCheck',
+    name: 'Anubis GearCheck',
     slogan: 'Test Your Gear. Know Your Hardware.',
     subtitle: 'Online PC Hardware Testing Toolkit',
     domain: 'gear.anubis.id.vn',
@@ -181,7 +181,7 @@ export const en: TranslationDict = {
     reportGeneratedAt: 'Tested At',
   },
   pages: {
-    aboutTitle: 'About GearCheck',
+    aboutTitle: 'About Anubis GearCheck',
     guideTitle: 'Technical Hardware Testing Guide',
     privacyTitle: 'Privacy Policy & Zero Telemetry',
   },
